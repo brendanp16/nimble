@@ -369,12 +369,14 @@ export function createMap(root,regions,onSelect,onPreview,{labels=true,zoom,turn
   map.onpointerdown=e=>{
    if(!e.isPrimary||e.button!==0||e.target.closest('button'))return
    moved=false
-   drag={x:e.clientX,yaw:motion.yaw.at,id:e.pointerId,speed:0,lastX:e.clientX,time:e.timeStamp}
+   drag={x:e.clientX,y:e.clientY,yaw:motion.yaw.at,id:e.pointerId,speed:0,lastX:e.clientX,time:e.timeStamp}
   }
   map.onpointermove=e=>{
    if(drag?.id===e.pointerId&&root.dataset.still===undefined){
     if(!moved){
-     if(Math.abs(e.clientX-drag.x)<6)return
+     // Leave mostly vertical movement to page scrolling.
+     const across=Math.abs(e.clientX-drag.x)
+     if(across<6||across<Math.abs(e.clientY-drag.y))return
      moved=true
      turned=false
      map.setPointerCapture(e.pointerId)

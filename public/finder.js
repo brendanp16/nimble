@@ -18,8 +18,8 @@ let joint=''
 document.querySelector('.form').innerHTML=`
  <div id="status" role="status" class="sr-only"></div>
  <div id="choices"></div>
- <div id="notice" role="alert" tabindex="-1"></div>
  <div class="actions">
+  <div id="notice" role="alert" tabindex="-1"></div>
   <button class="primary" id="find">Show matches</button>
   <span id="count" role="status"></span>
   <div class="privacy">
@@ -48,7 +48,8 @@ const options=()=>({
 function chips(list,label='choiceTitle'){
  return `<div class="options" role="group" aria-labelledby="${label}">
   ${list.map(x=>`<button data-pick="${x}" aria-pressed="${selected.has(x)}"><span class="tick">${icon('Check')}</span>${x}</button>${!region&&x==='Joint discomfort'?`<label id="jointField" hidden>Which joint?
-   <select id="joint"><option value="">Choose a joint</option>${joints.map(j=>`<option ${joint===j?'selected':''}>${j}</option>`).join('')}</select>
+   <select id="joint" autocomplete="off" aria-describedby="jointNotice"><option value="">Choose a joint</option>${joints.map(j=>`<option ${joint===j?'selected':''}>${j}</option>`).join('')}</select>
+   <span id="jointNotice" role="alert"></span>
   </label>`:''}`).join('')}
  </div>`
 }
@@ -67,7 +68,7 @@ function render(){
   <label class="area-label" for="area">Body area</label>
   <div class="area-row">
    <div class="select-wrap">
-    <select id="area"><option value="">Any</option>${regions.map(r=>`<option ${region===r?'selected':''}>${r}</option>`).join('')}</select>
+    <select id="area" autocomplete="off"><option value="">Any</option>${regions.map(r=>`<option ${region===r?'selected':''}>${r}</option>`).join('')}</select>
    </div>
    ${region?'<button id="clear">Clear</button>':''}
   </div>
@@ -80,6 +81,8 @@ function render(){
  clearQuestion()
 }
 function clearQuestion(){
+ $('find').textContent='Show matches'
+ if(!region)$('jointNotice').textContent=''
  if(!$('notice').classList.contains('urgent'))$('notice').textContent=''
 }
 let reveal
@@ -169,7 +172,7 @@ function showResults(data,query){
  }
  $('edit').onclick=()=>{
   $('area').focus({preventScroll:true})
-  document.querySelector('.form').scrollIntoView({block:'nearest'})
+  document.querySelector('.form').scrollIntoView({block:'start'})
  }
  results.scrollIntoView({block:'start'})
 }
@@ -183,19 +186,22 @@ async function submit(query,source){
   return
  }
  if(needsJoint&&!joint){
-  $('notice').textContent='Choose a joint to continue.'
-  $('joint').focus()
+  $('jointNotice').textContent='Choose a joint to continue.'
+  $('joint').focus({preventScroll:true})
+  $('jointField').scrollIntoView({block:'center'})
   return
  }
  working=true
- const button=source||$('find'),old=button.innerHTML
+ const button=source||$('find')
+ // A button that failed before still says Retry, so keep its first label.
+ const label=source?source.dataset.label??=source.textContent:'Show matches'
  const notice=source&&results.contains(source)?$('resultNotice'):$('notice')
  notice.textContent=''
  let retry=false
- button.innerHTML=$('status').textContent='Finding matches…'
+ button.textContent=$('status').textContent='Finding matches…'
  panel.inert=results.inert=true
  try{
-  const response=await fetch('/api/match',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(query)})
+  const response=await fetch('/api/match',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(query),signal:AbortSignal.timeout(15000)})
   if(!response.ok)throw Error()
   const data=await response.json()
   if(data.question||data.alert){
@@ -212,7 +218,7 @@ async function submit(query,source){
   working=false
   panel.inert=results.inert=false
   $('status').textContent=''
-  button.innerHTML=retry?(source?'Retry '+query.concerns[0].toLowerCase():'Retry'):old
+  button.textContent=retry?(source?'Retry '+query.concerns[0].toLowerCase():'Retry'):label
   if(notice.isConnected&&notice.textContent){
    notice.focus()
    notice.scrollIntoView({block:'nearest'})

@@ -584,10 +584,56 @@ async function checkPhone(browser){
  await phone.locator('#notice:focus').waitFor()
  assert.match(await phone.innerText('#notice'),/Unable to reach/)
  assert.equal(await phone.innerText('#find'),'Retry')
+ await checkUncovered(phone,'#notice')
  assert.equal(await phone.getAttribute('[data-pick="Sleep tracking"]','aria-pressed'),'true')
  await phone.tap('#find')
  await verifyMatches(phone,[11,12,13])
+ assert.equal(await phone.innerText('#find'),'Show matches')
+ // Back closes the details and leaves the results where they were.
+ for(const close of [()=>phone.evaluate(()=>history.back()),()=>phone.tap('.listing-header button')]){
+  await phone.locator('.details').nth(1).tap()
+  await phone.locator('dialog[open]').waitFor()
+  const top=await phone.evaluate(()=>scrollY)
+  await close()
+  await phone.waitForFunction(()=>!document.querySelector('dialog[open]')&&!history.state?.listing)
+  await phone.waitForTimeout(150)
+  assert(Math.abs(await phone.evaluate(()=>scrollY)-top)<3,'Closing details should not scroll the results')
+  assert.equal(await phone.locator('article').count(),3)
+ }
+ await phone.tap('#edit')
+ await phone.tap('[data-pick="Joint discomfort"]')
+ await phone.tap('#find')
+ assert.match(await phone.innerText('#jointNotice'),/Choose a joint/)
+ await checkUncovered(phone,'#jointNotice')
+ // A tap outside the open menu closes it without opening a product.
+ await phone.goto(homeURL)
+ await phone.tap('.menu-toggle')
+ const strip=await phone.locator('.product-strip').boundingBox()
+ await phone.touchscreen.tap(strip.x+strip.width/2,strip.y+40)
+ assert.equal(await phone.getAttribute('.menu-toggle','aria-expanded'),'false')
+ assert.equal(await phone.locator('dialog[open]').count(),0)
+ await phone.tap('.menu-toggle')
+ await phone.tap('#home-links a[href$="#wearables"]')
+ await phone.waitForFunction(()=>Math.abs(document.querySelector('.showcase').getBoundingClientRect().top-12)<2)
+ // Enlarged text should not overlap or widen the page.
+ await phone.evaluate(()=>document.documentElement.style.fontSize='200%')
+ await checkWidth(phone)
+ assert(await phone.evaluate(()=>document.querySelector('.showcase').getBoundingClientRect().top>=document.querySelector('.cover .start').getBoundingClientRect().bottom))
+ // The browser must not restore a choice that the finder has forgotten.
+ await phone.goto('about:blank')
+ await phone.goto(baseURL)
+ await phone.selectOption('#area','Knees')
+ await phone.goto(homeURL+'/about')
+ await phone.goBack()
+ await phone.locator('[data-pick]').first().waitFor()
+ assert.equal(await phone.inputValue('#area')!=='',await phone.locator('#clear').isVisible())
  await phone.close()
+}
+async function checkUncovered(page,selector){
+ assert(await page.locator(selector).evaluate(el=>{
+  const r=el.getBoundingClientRect()
+  return r.top>=0&&r.bottom<=innerHeight&&[r.top+3,r.bottom-3].every(y=>el.contains(document.elementFromPoint(r.x+10,y)))
+ }),selector+' should be fully visible')
 }
 const errors=[]
 let browser

@@ -47,6 +47,7 @@ for(const [i,button] of controls.entries()){
   playing=false
   show(i)
   schedule()
+  frame.scrollIntoView({block:'nearest',behavior:reduced.matches?'auto':'smooth'})
  }
 }
 

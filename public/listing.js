@@ -16,7 +16,32 @@ listing.className='listing'
 listing.setAttribute('aria-labelledby','productName')
 document.body.append(listing)
 listing.onclick=e=>{if(e.target===listing)listing.close()}
-listing.onclose=()=>{if(!listing.open)listing.replaceChildren()}
+// While details are open they have their own history entry, so a phone's Back
+// button or swipe closes them and leaves the results in place.
+let leaving=false
+const mark=()=>{
+ if(history.state?.listing)return
+ // Going back would otherwise jump to the #finder heading.
+ history.scrollRestoration='manual'
+ history.pushState({...history.state,listing:true},'')
+}
+if(history.state?.listing)history.replaceState({...history.state,listing:false},'')
+listing.onclose=()=>{
+ if(listing.open)return
+ listing.replaceChildren()
+ if(history.state?.listing&&!leaving){
+  leaving=true
+  history.back()
+ }
+}
+addEventListener('popstate',()=>{
+ setTimeout(()=>{if(!history.state?.listing)history.scrollRestoration='auto'},100)
+ if(leaving){
+  leaving=false
+  // Another product was opened before the browser finished going back.
+  if(listing.open)mark()
+ }else if(listing.open)listing.close()
+})
 export function sellerLink(p){
  // Escaping alone would still allow a javascript: link.
  const href=/^https:\/\//i.test(p.url)?`href="${escape(p.url)}"`:''
@@ -52,5 +77,6 @@ export function openListing(p){
  showProductImage(listing.querySelector('.art'),p)
  listing.querySelector('button').onclick=()=>listing.close()
  listing.showModal()
+ mark()
  return listing
 }
