@@ -30,7 +30,7 @@ export const server=createServer(async(req,res)=>{
   res.setHeader('Content-Type','text/html; charset=utf-8')
   res.end(`<!doctype html><html lang="en"><head>
    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-   <title>${title?title+' | nimble':'nimble | Wearable finder'}</title><link rel="icon" href="/nimble.svg">
+   <title>${title?title+' | nimble':'nimble'}</title><link rel="icon" href="/nimble.svg">
    <link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/home.css">
    ${title?'<link rel="stylesheet" href="/info.css">':''}
    </head><body><div class="welcome${title?' info-page':''}">${markup}</div><script type="module" src="/${script}"></script></body></html>`)
