@@ -18,8 +18,8 @@ assert((await match('help me')).question)
 for(const [input,ids] of [
  ['Upper back, Upper back discomfort',[29,19]],['Arms, Joint discomfort',[9,32]],['Arms, Muscle fatigue',[32,9]],
  ['Neck, Neck discomfort',[22,23]],['Hips, Hip discomfort',[24,25]],['Feet, Foot discomfort',[26,27,28]],['Feet, Walking difficulty',[28,26,27]],
- ['Shoulders, Stability concerns',[30,8]],['Elbows, Joint discomfort',[31,9]],['Ankles, Stability concerns',[6,36]],
- ['Wrists, Stability concerns',[33,34,7]],['Hands, Joint discomfort',[34,35,16]],['Head, Sleep tracking',[38,20,37]],
+ ['Shoulders, Stability concerns',[8,30]],['Elbows, Joint discomfort',[9,31]],['Ankles, Stability concerns',[6,36]],
+ ['Wrists, Stability concerns',[7,33,34]],['Hands, Joint discomfort',[34,35,16]],['Head, Sleep tracking',[38,20,37]],
  ['Wrists, Joint stiffness',[7,33,34]],['Knees, Joint stiffness',[4,3,5]],
  ['Hands, Eating',[18,16,17]]
 ]){
@@ -107,7 +107,7 @@ async function checkKeyboard(page){
  await focus('.options button:first-child')
  await key('Space')
  assert.equal(await page.locator('.options [aria-pressed=true]').count(),1)
- for(let i=0;i<5;i++)await key('Tab')
+ for(let i=0;i<4;i++)await key('Tab')
  await focus('#find')
  await key('Tab')
  await focus('#privacyToggle')
@@ -311,6 +311,16 @@ async function checkHome(browser){
 async function checkFinderFlow(browser){
  const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true})
  await open(page)
+ // Every concern on offer should match a product or lead to a separate search.
+ const elsewhere={Neck:['Posture feedback'],Hips:['Walking difficulty','Activity tracking'],Feet:['Activity tracking']}
+ for(const region of regions){
+  await page.selectOption('#area',region)
+  const concerns=await page.locator('[data-pick]').evaluateAll(b=>b.map(x=>x.dataset.pick))
+  const unmet=[]
+  for(const goal of concerns)unmet.push(...(await match(region,{region,concerns:[goal]})).unmet)
+  assert.deepEqual(unmet,elsewhere[region]||[],region)
+ }
+ await page.selectOption('#area','')
  const choose=label=>page.selectOption('#area',label)
  const tap=goal=>page.tap('[data-pick="'+goal+'"]')
  const shot=name=>page.screenshot({path:'.cache/flow-'+name+'.png'})

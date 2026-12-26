@@ -43,8 +43,8 @@ document.addEventListener('keydown',e=>{
 })
 const options=()=>({
  Head:['Hearing accessibility','Sleep tracking'],Hands:['Limited grip','Holding objects','Writing','Eating','Joint discomfort'],Neck:['Neck discomfort','Posture feedback'],'Upper back':['Posture feedback','Upper back discomfort','Sitting for long periods'],'Lower back':['Back discomfort','Sitting for long periods','Stability concerns'],Feet:['Foot discomfort','Walking difficulty','Activity tracking'],Hips:['Hip discomfort','Stability concerns','Walking difficulty','Activity tracking'],
- Arms:['Muscle fatigue','Joint discomfort','Joint stiffness','General physical support']
-}[region]||['Joint discomfort','Joint stiffness','Limited mobility','Stability concerns','General physical support'])
+ Arms:['Muscle fatigue','Joint discomfort'],Knees:['Joint discomfort','Joint stiffness','Walking difficulty','Stability concerns']
+}[region]||['Joint discomfort','Stability concerns'])
 function chips(list,label='choiceTitle'){
  return `<div class="options" role="group" aria-labelledby="${label}">
   ${list.map(x=>`<button data-pick="${x}" aria-pressed="${selected.has(x)}"><span class="tick">${icon('Check')}</span>${x}</button>${!region&&x==='Joint discomfort'?`<label id="jointField" hidden>Which joint?

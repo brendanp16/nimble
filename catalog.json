@@ -248,7 +248,8 @@
     ],
     "tags": [
       "ankle",
-      "stability"
+      "stability",
+      "joint"
     ],
     "use": "Ankle support for ankles",
     "price": "$119.90 USD",
@@ -285,7 +286,9 @@
       "Adjustable strap"
     ],
     "tags": [
-      "wrist"
+      "wrist",
+      "joint",
+      "stability"
     ],
     "use": "Wrist support for wrists",
     "price": "$129.90 USD",
@@ -322,7 +325,9 @@
       "Compression knit"
     ],
     "tags": [
-      "shoulder"
+      "shoulder",
+      "joint",
+      "stability"
     ],
     "use": "Shoulder support for shoulders",
     "price": "$179.90 USD",
@@ -361,7 +366,9 @@
     ],
     "tags": [
       "elbow",
-      "arm"
+      "arm",
+      "joint",
+      "stability"
     ],
     "use": "Elbow support for elbows,arms",
     "price": "$99.90 USD",
