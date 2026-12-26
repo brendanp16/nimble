@@ -130,7 +130,6 @@ function showResults(data,query){
    <h2>Not covered by these results</h2>
    <div id="missing"></div>
   </div>
-  <p class="disclaimer">Product information, not medical advice. Confirm fit with a clinician and prices with the seller.</p>
   <div id="resultNotice" role="alert" tabindex="-1"></div>
   <div class="products">
    ${data.items.map(p=>`<article>

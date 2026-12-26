@@ -41,7 +41,7 @@ export function openListing(p){
      `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}
     </dl>
     <div class="fit">${escape(p.fitting)}</div>
-    <div class="checked">Price checked ${new Date(p.priceChecked).toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})}. Product information, not medical advice.</div>
+    <div class="checked">Price checked ${new Date(p.priceChecked).toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})}.</div>
    </div>
   </div>
   <div class="listing-footer">
