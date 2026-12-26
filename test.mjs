@@ -28,18 +28,6 @@ const combined=await match('Sleep tracking, Hearing accessibility')
 assert.deepEqual(combined.unmet,[])
 assert.deepEqual(combined.items.map(p=>p.id),[11,20,12])
 assert.deepEqual((await match('Knees, Joint discomfort, Sleep tracking')).unmet,['Sleep tracking'])
-const savedFetch=globalThis.fetch
-process.env.OPENAI_API_KEY='mock'
-for(const id of [3,999,15]){
- globalThis.fetch=async()=>Response.json({output:[{type:'message',content:[{text:JSON.stringify({status:'match',summary:'Knee support',matches:[{id,reason:'Adjustable straps for your knee.'}]})}]}]})
- const result=await match('knee',true)
- assert((await match('Upper back, Upper back discomfort',true)).question)
- if(id===3)assert.equal(result.items[0].id,id)
- else assert(result.question)
-}
-delete process.env.OPENAI_API_KEY
-globalThis.fetch=savedFetch
-
 for(const product of catalog.filter(p=>p.verified)){
  assert.match(product.price,/\$[0-9].* (USD|AUD)$/)
  assert(product.seller && product.priceChecked)
@@ -435,6 +423,9 @@ server.listen(0,'127.0.0.1')
 await once(server,'listening')
 const homeURL='http://127.0.0.1:'+server.address().port
 const baseURL=homeURL+'/#finder'
+assert.equal((await fetch(homeURL+'/site.css?v=1')).status,200)
+assert.equal((await fetch(homeURL+'/api/match?v=1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({region:'Knees',concerns:[]})})).status,200)
+for(const path of ['/engine.mjs','/engine.mjs?/site.css','/.env.local?v=1'])assert.equal((await fetch(homeURL+path)).status,404,path)
 async function checkMap(browser){
  const page=await browser.newPage()
  await page.addInitScript(()=>{
@@ -511,29 +502,37 @@ async function checkMatching(browser){
  await page.screenshot({path:'.cache/single.png',fullPage:true,animations:'disabled'})
  const requests=[]
  await page.route('**/api/match',async route=>{
-  if(route.request().method()==='GET')return route.fulfill({json:{enabled:true}})
   const request=route.request().postDataJSON()
   requests.push(request)
-  if(request.ai)return route.fulfill({json:{question:'AI matching is unavailable. Switch off AI to try the local demo or retry.'}})
+  if(requests.length===1)return route.fulfill({json:{question:'Try another body region or concern.'}})
   const local=await match(request.concerns.join(', '))
   delete local.items[0].image
   await route.fulfill({json:local})
  })
  await page.reload()
- await page.locator('#ai').waitFor()
- assert.equal(await page.isChecked('#ai'),false)
  await click('[data-pick="Sleep tracking"]')
- await page.check('#ai')
- assert.match(await page.innerText('#mode'),/OpenAI/)
  await click('#find')
  await page.locator('#notice:focus').waitFor()
- assert.match(await page.innerText('#notice'),/Switch off AI/)
- await page.uncheck('#ai')
+ assert.match(await page.innerText('#notice'),/Try another/)
  await click('#find')
  await page.getByText('Product image unavailable',{exact:true}).waitFor()
- assert.deepEqual(requests,[true,false].map(ai=>({region:'',concerns:['Sleep tracking'],ai})))
+ assert.deepEqual(requests,Array(2).fill({region:'',concerns:['Sleep tracking']}))
  assert.equal(await page.locator('article a').count(),3)
  await page.unroute('**/api/match')
+ // Catalog text is shown as text, never run as markup.
+ const markup='<img src=x onerror="window.injected=1">"&'
+ const hostile={...catalog.find(p=>p.id===3),features:[markup],specifications:{[markup]:markup},url:'javascript:window.injected=1'}
+ for(const key of ['name','manufacturer','category','description','fitting','price','priceNote','seller'])hostile[key]=markup
+ await page.route('**/api/match',route=>route.fulfill({json:{items:[hostile]}}))
+ await click('#find')
+ await page.locator('#heading:focus').waitFor()
+ assert.equal(await page.innerText('article h2'),markup)
+ assert.equal(await page.locator('article a').getAttribute('href'),null)
+ await click('article .details')
+ assert.equal(await page.innerText('dialog[open] h2'),markup)
+ assert.equal(await page.innerText('dialog[open] dd'),markup)
+ assert.equal(await page.locator('img[src=x]').count(),0)
+ assert.equal(await page.evaluate(()=>window.injected),undefined)
  await page.close()
 }
 async function checkPhone(browser){

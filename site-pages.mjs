@@ -95,7 +95,6 @@ function article(path){
   ['Using your results','Use the comparisons to research products. The finder doesn’t diagnose conditions or replace professional advice.'],
  ] : [
   ['Matching on this site','The finder sends your selections to this site’s server to compare them with the catalog. Reloading the page clears your choices. The site’s host may keep standard request logs.'],
-  ['Optional AI matching','When available, AI matching starts off. If you turn it on, your search selections go to OpenAI for matching. You can turn it off before your next search. OpenAI may retain data under its own policy.'],
   ['Seller websites','Seller links open in a new tab. Each seller has its own privacy policy.'],
  ]
  return `<main class="info-content info-article">

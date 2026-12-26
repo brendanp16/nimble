@@ -1,5 +1,5 @@
 import {openListing,showProductImage,sellerLink} from './listing.js'
-import {regions,icon} from './shared.mjs'
+import {regions,escape,icon} from './shared.mjs'
 ;(()=>{
 const $=id=>document.getElementById(id)
 const common=['Back discomfort','Joint discomfort','Mobility limitations','Muscle fatigue','Balance and stability','Limited hand mobility','Physical rehabilitation','Sleep tracking','Health monitoring','Activity tracking','Hearing accessibility','General wellness']
@@ -14,28 +14,23 @@ const gaps={
  Hips:'No hip products are listed yet. You can explore walking aids and activity trackers.',
  Feet:'No foot products are listed yet. You can explore walking aids and activity trackers.'
 }
-let region='',ai=false,working=false,model
+let region='',working=false,model
 const savedRegions=new Map()
 let selected=new Set()
 let joint=''
 document.querySelector('.form').innerHTML=`
  <div id="status" role="status" class="sr-only"></div>
  <div id="choices"></div>
- <div id="consent" hidden><label><input type="checkbox" id="ai"> Send selections to OpenAI for matching</label></div>
  <div id="notice" role="alert" tabindex="-1"></div>
  <div class="actions">
   <button class="primary" id="find">Show matches</button>
   <span id="count" role="status"></span>
   <div class="privacy">
-   <button id="privacyToggle" aria-expanded="false" aria-controls="privacyInfo"><span id="mode" role="status"></span></button>
-   <p id="privacyInfo" hidden></p>
+   <button id="privacyToggle" aria-expanded="false" aria-controls="privacyInfo">How your choices are used</button>
+   <p id="privacyInfo" hidden>Matched on this site’s server. Reloading clears your choices.</p>
   </div>
  </div>`
 const panel=$('panel'),results=document.querySelector('.results')
-function mode(){
- $('mode').textContent=ai?'Using OpenAI':'How your choices are used'
- $('privacyInfo').textContent=ai?'Your choices are sent to OpenAI for matching. Uncheck the OpenAI option to match them on this site instead.':'Matched on this site’s server, not sent to OpenAI. Reloading clears your choices.'
-}
 $('privacyToggle').onclick=()=>{
  $('privacyInfo').hidden=!$('privacyInfo').hidden
  $('privacyToggle').setAttribute('aria-expanded',!$('privacyInfo').hidden)
@@ -124,7 +119,6 @@ $('choices').onclick=e=>{
  clearQuestion()
 }
 document.querySelector('.skip').onclick=()=>$('area').focus()
-$('ai').onchange=e=>{ai=e.target.checked;mode();clearResults();clearQuestion()}
 $('find').onclick=()=>gaps[region]?choose(''):submit()
 function showResults(data,query){
  results.hidden=false
@@ -148,13 +142,13 @@ function showResults(data,query){
   <div class="products">
    ${data.items.map(p=>`<article>
     <div class="art"></div>
-    <h2>${p.name}</h2>
-    <p>${p.category} by ${p.manufacturer}</p>
+    <h2>${escape(p.name)}</h2>
+    <p>${escape(p.category)} by ${escape(p.manufacturer)}</p>
     <p class="basis"></p>
-    <ul>${p.features.map(f=>'<li>'+f+'</li>').join('')}</ul>
-    <div class="cost"><strong>${p.price}</strong>${p.priceNote?`<p>${p.priceNote}</p>`:''}</div>
+    <ul>${p.features.map(f=>'<li>'+escape(f)+'</li>').join('')}</ul>
+    <div class="cost"><strong>${escape(p.price)}</strong>${p.priceNote?`<p>${escape(p.priceNote)}</p>`:''}</div>
     ${sellerLink(p)}
-    <button class="details" aria-haspopup="dialog" aria-label="View details for ${p.name}">View details</button>
+    <button class="details" aria-haspopup="dialog" aria-label="View details for ${escape(p.name)}">View details</button>
    </article>`).join('')}
   </div>`
  const varied=new Set(data.items.map(p=>p.matched?.join())).size>1
@@ -209,7 +203,7 @@ async function submit(query,source){
  button.innerHTML=$('status').textContent='Finding matches…'
  panel.inert=results.inert=true
  try{
-  const response=await fetch('/api/match',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...query,ai})})
+  const response=await fetch('/api/match',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(query)})
   if(!response.ok)throw Error()
   const data=await response.json()
   if(data.question||data.alert){
@@ -233,7 +227,6 @@ async function submit(query,source){
   }else $('heading')?.focus({preventScroll:true})
  }
 }
-mode()
 render()
 // The goal list is created after the browser first looks for this fragment.
 if(location.hash==='#choices')$('choices').scrollIntoView()
@@ -241,5 +234,4 @@ import('/body.js').then(({createMap})=>{
  model=createMap($('diagram'),regions,value=>choose(value,true),i=>model?.preview(i))
  model?.select(regions.indexOf(region))
 }).catch(()=>$('diagram').hidden=true)
-fetch('/api/match').then(r=>r.json()).then(d=>{$('consent').hidden=!d.enabled}).catch(()=>{})
 })()

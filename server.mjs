@@ -14,7 +14,7 @@ const securityHeaders=[
 export const server=createServer(async(req,res)=>{
  for(const [key,value] of securityHeaders)res.setHeader(key,value)
  try{
- const path=req.url
+ const path=req.url.split('?')[0]
  if(path==='/api/match'){
  let body=''
  req.setEncoding('utf8')

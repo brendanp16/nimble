@@ -25,7 +25,7 @@ button,a,select,input{font:inherit;color:inherit;cursor:pointer;touch-action:man
 a{text-decoration:none}
 button,select{background:none;border:0;padding:0}
 button,a,select,.select-wrap{transition:background-color .18s ease,border-color .18s ease,color .18s ease,opacity .18s ease}
-button,article a,.listing a,.privacy,.logo,.toggle,#consent label{display:flex;align-items:center;justify-content:center;gap:8px}
+button,article a,.listing a,.privacy,.logo,.toggle{display:flex;align-items:center;justify-content:center;gap:8px}
 ::selection{color:white;background:#2156b2}
 button,select,input{border-radius:var(--radius)}
 button,article a,.listing a{min-height:44px;font-weight:600}
@@ -108,7 +108,6 @@ h2{font-size:var(--text-lg);font-weight:600;letter-spacing:-.4px;margin:24px 0 1
 [aria-pressed=true] .tick .icon{visibility:visible}
 .primary{min-height:52px;padding:0 28px;white-space:nowrap;font-size:var(--text-md);font-weight:620}
 .actions{display:flex;align-items:center;gap:20px;margin-top:24px}
-#consent label{justify-content:flex-start;margin-top:16px;min-height:44px;font-size:var(--text-sm)}
 input{width:18px;height:18px;accent-color:var(--action)}
 #notice:not(:empty){color:#ffcea4;margin-top:12px}
 #notice.urgent{color:#ffb9b9}

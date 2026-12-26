@@ -13,7 +13,7 @@ Help someone compare wearables for daily activities, mobility and tracking. A vi
 Visitors can start with an area on a 3D figure or with a common concern. Results connect the selection to features, prices and seller links.
 
 ## Capabilities and Constraints
-The catalog limits coverage. Keep region and concern matches distinct. Make gaps visible and keep optional OpenAI matching opt-in. The finder supports product discovery and does not diagnose conditions.
+The catalog limits coverage. Keep region and concern matches distinct. Make gaps visible. The finder supports product discovery and does not diagnose conditions.
 
 ## Brand Commitments
 Use the nimble name and existing logo. Keep the welcome clear, concise and inclusive. Give How it works, About nimble and Privacy a place in navigation.

@@ -7,4 +7,4 @@
 
 To add or update a product in `catalog.json`, link the manufacturer or seller page, update `priceChecked`, and record the image source in [PRODUCT-IMAGES.md](PRODUCT-IMAGES.md). Only add images you have permission to share. Describe features, not medical outcomes.
 
-Never commit API keys or `.env.local`.
+Never commit API keys or other secrets.
