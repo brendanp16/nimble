@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg"><symbol viewBox="0 0 24 24" id="Check"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="ArrowUpRight"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+<symbol id="Nimble" viewBox="0 0 36 36">
+ <path fill="#428cff" d="M0 31 8 10q1-3 5-3h5L9 31zm13 0 8-21q1-3 5-3h5l-9 24Z"/>
+ <path fill="#87caff" d="m25 31 5-14 6 14z"/>
+</symbol>
+<symbol id="Wearables" viewBox="0 0 310 110" fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M7 75C31 23 82 89 130 59S236 5 300 66" stroke="#75ac97" stroke-dasharray="3 5"/>
+ <g stroke="#23564b" stroke-width="1.7" transform="translate(56 58) rotate(-18)">
+  <ellipse cy="5" rx="28" ry="18" fill="#498576"/>
+  <ellipse cy="-5" rx="28" ry="18" fill="#cbe6d9"/>
+  <path d="M-28-5v10a28 18 0 0 0 56 0V-5a28 18 0 0 1-56 0" fill="#80bfaa"/>
+  <ellipse cy="-5" rx="22" ry="13" fill="#528f80"/>
+  <path d="M-20 0q20-15 40 0A22 13 0 0 1-20 0" fill="#f5f8f3"/>
+  <path stroke="#f7f9ea" d="M-12-11l2 3M-7-13l2 3M8 17l8-2"/>
+ </g>
+ <g transform="translate(145 55) rotate(14)" stroke="#1b5549" stroke-width="1.7">
+  <rect x="-14" y="-48" width="32" height="96" rx="8" fill="#579887"/>
+  <rect x="-17" y="-48" width="31" height="96" rx="8" fill="#a4d5bf"/>
+  <path d="M-11-41H8m-19 81H8m-19-5H8m-19-71H8" stroke="#629e89"/>
+  <rect x="22" y="-14" width="7" height="12" rx="3" fill="#eaf7ec"/>
+  <rect x="-23" y="-29" width="49" height="58" rx="14" fill="#71b697"/>
+  <rect x="-26" y="-29" width="49" height="58" rx="14" fill="#e4f3e9"/>
+  <rect x="-22" y="-25" width="41" height="50" rx="10" fill="#194f45"/>
+  <path d="M-16 3h7l4-11L1 9 5-2l3 5h6" stroke="#acf37d" stroke-width="2.5"/>
+  <path d="M-6 16h9" stroke="#b5ded1"/>
+ </g>
+ <g transform="translate(244 55) rotate(-12)" stroke="#285e50" stroke-width="1.7">
+  <path d="M-25-36q27 7 50 0L18 0l3 33q-21 7-42 0l4-33Z" fill="#c9e5d5"/>
+  <path d="M14-34 8 0l3 35 10-2-3-33 7-36Z" fill="#77b09c"/>
+  <path d="M-25-36q22-8 50 0-23 8-50 0" fill="#659e89"/>
+  <path d="m-23-27 1 10q21 5 44 0l2-10q-25 6-47 0m4 43-1 10q20 5 41 0l-1-10q-19 5-39 0" fill="#529883"/>
+  <circle r="12" cx="-2" cy="2" fill="#eef7ee"/><circle r="8" cx="-2" cy="2" fill="#91c7ac"/>
+  <path d="m-13-11 1 3m-1 20 1-2"/>
+ </g>
+ <path d="M89 22h10m-5-5v10m98 48h10m-5-5v10" stroke="#709f49" stroke-width="2"/>
+</symbol>
+</svg>

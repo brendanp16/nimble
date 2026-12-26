@@ -1,0 +1,43 @@
+<!-- site-header -->
+<main>
+ <div class="front">
+  <section class="cover">
+   <div class="cover-copy">
+    <h1>Find the right wearable.</h1>
+    <p>Compare braces, trackers and grip aids for yourself or someone you care about.</p>
+    <a class="start" href="#finder">Find a wearable</a>
+   </div>
+   <div class="cover-figure" aria-hidden="true">
+    <div class="map"><img src="/body-cover.webp" alt="" width="1200" height="1200" fetchpriority="high"><canvas></canvas></div>
+   </div>
+  </section>
+  <section class="showcase" id="wearables" aria-labelledby="showcase-title">
+   <div class="showcase-heading">
+    <h2 id="showcase-title">From the catalog</h2>
+    <button type="button" class="pause-strip" aria-label="Pause scrolling" hidden>
+     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+    </button>
+   </div>
+   <ul class="product-strip"><!-- featured-products --></ul>
+  </section>
+ </div>
+ <section id="finder" aria-labelledby="finder-title" tabindex="-1">
+  <div id="panel">
+   <h2 id="finder-title">Choose a body area or a goal</h2>
+   <div id="diagram">
+    <button class="skip" type="button">Skip to body area list</button>
+    <div class="map">
+     <img src="/body-front.webp" alt="" width="800" height="1600" loading="lazy" draggable="false">
+     <canvas role="slider" tabindex="0" aria-label="Body rotation" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="Front"></canvas>
+    </div>
+    <div class="toggle" role="group" aria-label="Body view">
+     <button type="button" data-view="0" aria-pressed="true">Front</button>
+     <button type="button" data-view="90" aria-pressed="false">Side</button>
+     <button type="button" data-view="180" aria-pressed="false">Back</button>
+    </div>
+   </div>
+   <div class="form"></div>
+  </div>
+  <section class="results" aria-labelledby="heading" hidden></section>
+ </section>
+</main>

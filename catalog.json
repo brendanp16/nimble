@@ -1,0 +1,859 @@
+[
+  {
+    "id": 0,
+    "name": "LumboTrain",
+    "manufacturer": "Bauerfeind",
+    "category": "Lumbar support",
+    "regions": [
+      "Lower back"
+    ],
+    "features": [
+      "Flexible knit",
+      "Back pad"
+    ],
+    "tags": [
+      "lower back",
+      "sitting",
+      "back discomfort"
+    ],
+    "use": "Lumbar support for lower back",
+    "price": "$199.90 USD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://www.bauerfeind.us/back-brace-lumbotrain/",
+    "source": "https://bauerfeind.com.au/products/lumbotrain",
+    "verified": "2026-12-23",
+    "image": "/products/0.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "LumboTrain knitted back support with blue bands across the lower back",
+    "seller": "Bauerfeind",
+    "priceChecked": "2026-12-24",
+    "description": "A pull-around knit support with a butterfly-shaped pad at the lower back. Hand loops on the front help you draw the two sides together and adjust the fit.",
+    "specifications": {
+      "Shape": "Straight or waisted cut",
+      "Fabric": "Lightweight, breathable knit that wicks moisture",
+      "Back panel": "Flexible 4ActivePad with raised contact points",
+      "Fastening": "Hook-and-loop panels with hand straps",
+      "Included": "One lumbar support"
+    }
+  },
+  {
+    "id": 1,
+    "name": "LumboLoc",
+    "manufacturer": "Bauerfeind",
+    "category": "Stabilizing back brace",
+    "regions": [
+      "Lower back"
+    ],
+    "features": [
+      "Adjustable closure",
+      "Support stays"
+    ],
+    "tags": [
+      "lower back",
+      "back discomfort",
+      "stability"
+    ],
+    "use": "Stabilizing back brace for lower back",
+    "price": "$169.90 USD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://www.bauerfeind.us/back-brace-lumboloc/",
+    "source": "https://bauerfeind.com.au/products/lumboloc",
+    "verified": "2026-12-23",
+    "image": "/products/1.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "LumboLoc back brace worn around the waist",
+    "seller": "Bauerfeind",
+    "priceChecked": "2026-12-24",
+    "description": "A slim back brace that fits beneath clothing. Four flexible aluminum stays run along the lower back, and the front panels overlap to adjust tension.",
+    "specifications": {
+      "Construction": "Contoured compression knit",
+      "Reinforcement": "Four aluminum stays",
+      "Closure": "Hook-and-loop panels with hand loops",
+      "Options": "Multiple sizes in the seller’s fit guide",
+      "Included": "One back brace"
+    }
+  },
+  {
+    "id": 2,
+    "name": "LumboLoc Forte",
+    "manufacturer": "Bauerfeind",
+    "category": "Lumbar brace",
+    "regions": [
+      "Lower back"
+    ],
+    "features": [
+      "Reinforced support",
+      "Adjustable tension"
+    ],
+    "tags": [
+      "lower back",
+      "back discomfort"
+    ],
+    "use": "Lumbar brace for lower back",
+    "price": "$669.95 AUD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://bauerfeind.com.au/products/lumboloc-forte",
+    "source": "https://bauerfeind.com.au/products/lumboloc-forte",
+    "verified": "2026-12-23",
+    "image": "/products/2.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "LumboLoc Forte brace with dark blue support panels",
+    "seller": "Bauerfeind Australia",
+    "priceChecked": "2026-12-24",
+    "description": "A reinforced lower-back brace with a separate abdominal belt. The Australian store offers a choice of two pads to go with the brace.",
+    "specifications": {
+      "Construction": "Breathable knit with aluminum stays",
+      "Adjustment": "Outer belt for changing tension",
+      "Pad options": "Lumbar or sacral, selected separately with the brace",
+      "Care": "Cold gentle wash in a laundry bag, then dry flat",
+      "Store": "Bauerfeind Australia, priced in AUD"
+    }
+  },
+  {
+    "id": 3,
+    "name": "GenuTrain S",
+    "manufacturer": "Bauerfeind",
+    "category": "Knee brace",
+    "regions": [
+      "Knees"
+    ],
+    "features": [
+      "Side hinges",
+      "Adjustable straps"
+    ],
+    "tags": [
+      "knee",
+      "stability",
+      "balance",
+      "walking",
+      "joint"
+    ],
+    "use": "Knee brace for knees",
+    "price": "$209.90 USD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://www.bauerfeind.us/hinged-knee-brace-genutrain-s/",
+    "source": "https://bauerfeind.com.au/products/genutrain-s-knee-brace",
+    "verified": "2026-12-23",
+    "image": "/products/3.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "GenuTrain S knee brace with upper and lower straps",
+    "seller": "Bauerfeind",
+    "priceChecked": "2026-12-24",
+    "description": "A knitted knee brace with hinges on both sides of the joint. Straps wrap above and below the knee so you can adjust each end independently.",
+    "specifications": {
+      "Fit": "Left or right knee, with size and color options",
+      "Frame": "Inner and outer hinged supports",
+      "Padding": "Flexible insert around the kneecap",
+      "Fabric": "Breathable compression knit that wicks moisture",
+      "Included": "One hinged brace"
+    }
+  },
+  {
+    "id": 4,
+    "name": "GenuTrain",
+    "manufacturer": "Bauerfeind",
+    "category": "Knee sleeve",
+    "regions": [
+      "Knees"
+    ],
+    "features": [
+      "Knitted compression",
+      "Kneecap pad"
+    ],
+    "tags": [
+      "knee",
+      "joint",
+      "stiffness",
+      "walking"
+    ],
+    "use": "Knee sleeve for knees",
+    "price": "$99.90 USD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://www.bauerfeind.us/knee-brace-genutrain/",
+    "source": "https://bauerfeind.com.au/products/genutrain",
+    "verified": "2026-12-23",
+    "image": "/products/4.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "GenuTrain knitted knee sleeve in gray and blue",
+    "seller": "Bauerfeind",
+    "priceChecked": "2026-12-24",
+    "description": "A pull-on knee sleeve with a shaped pad surrounding the kneecap. Flexible sections in the side stays let the sleeve bend with the knee.",
+    "specifications": {
+      "Fit": "The same sleeve fits either knee",
+      "Options": "Size and color",
+      "Padding": "Omega+ kneecap insert",
+      "Care": "Machine-washable compression knit",
+      "Included": "One sleeve"
+    }
+  },
+  {
+    "id": 5,
+    "name": "GenuTrain P3",
+    "manufacturer": "Bauerfeind",
+    "category": "Kneecap support",
+    "regions": [
+      "Knees"
+    ],
+    "features": [
+      "Patellar pad",
+      "Adjustable strap"
+    ],
+    "tags": [
+      "knee",
+      "joint"
+    ],
+    "use": "Kneecap support for knees",
+    "price": "$199.90 USD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://www.bauerfeind.us/patella-knee-brace-genutrain-p3/",
+    "source": "https://bauerfeind.com.au/products/genutrain-p3-knee-brace",
+    "verified": "2026-12-23",
+    "image": "/products/5.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "GenuTrain P3 knee support with a side strap",
+    "seller": "Bauerfeind",
+    "priceChecked": "2026-12-24",
+    "description": "This knee brace combines a two-part kneecap pad with an adjustable strap. A second pad sits along the outside of the thigh.",
+    "specifications": {
+      "Fit": "Left or right knee, with size and color options",
+      "Adjustment": "Integrated strap at the kneecap",
+      "Fabric": "Stretch compression knit",
+      "Grip": "Silicone dots on the inside of the brace",
+      "Included": "One brace"
+    }
+  },
+  {
+    "id": 6,
+    "name": "MalleoTrain",
+    "manufacturer": "Bauerfeind",
+    "category": "Ankle support",
+    "regions": [
+      "Ankles"
+    ],
+    "features": [
+      "Compression knit",
+      "Ankle pads"
+    ],
+    "tags": [
+      "ankle",
+      "stability"
+    ],
+    "use": "Ankle support for ankles",
+    "price": "$119.90 USD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://www.bauerfeind.us/ankle-brace-malleotrain/",
+    "source": "https://bauerfeind.com.au/products/malleotrain-ankle-support-gen-8",
+    "verified": "2026-12-23",
+    "image": "/products/6.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "MalleoTrain ankle support with an open toe",
+    "seller": "Bauerfeind",
+    "priceChecked": "2026-12-24",
+    "description": "An open-toe ankle sleeve with shaped inserts on both sides of the ankle. The fabric varies in texture around the joint.",
+    "specifications": {
+      "Fit": "Left or right ankle",
+      "Options": "Size and color",
+      "Padding": "Two inserts, one at each ankle bone",
+      "Fabric": "Breathable compression knit that wicks moisture",
+      "Included": "One ankle support"
+    }
+  },
+  {
+    "id": 7,
+    "name": "ManuTrain",
+    "manufacturer": "Bauerfeind",
+    "category": "Wrist support",
+    "regions": [
+      "Wrists"
+    ],
+    "features": [
+      "Knitted sleeve",
+      "Adjustable strap"
+    ],
+    "tags": [
+      "wrist"
+    ],
+    "use": "Wrist support for wrists",
+    "price": "$129.90 USD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://www.bauerfeind.us/wrist-brace-manutrain/",
+    "source": "https://partners.bauerfeind.com.au/products/manutrain-wrist-support",
+    "verified": "2026-12-23",
+    "image": "/products/7.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "ManuTrain wrist support wrapped around the thumb and forearm",
+    "seller": "Bauerfeind",
+    "priceChecked": "2026-12-24",
+    "description": "A knit wrist brace with an open palm and shaped thumb opening. Its two adjustable straps allow three levels of support while leaving the fingers free.",
+    "specifications": {
+      "Fit": "Left or right wrist, with size and color options",
+      "Adjustment": "Two removable strap sections",
+      "Fabric": "Contoured knit with softer edges",
+      "Care": "Gentle machine wash",
+      "Included": "One wrist brace"
+    }
+  },
+  {
+    "id": 8,
+    "name": "OmoTrain",
+    "manufacturer": "Bauerfeind",
+    "category": "Shoulder support",
+    "regions": [
+      "Shoulders"
+    ],
+    "features": [
+      "Strap system",
+      "Compression knit"
+    ],
+    "tags": [
+      "shoulder"
+    ],
+    "use": "Shoulder support for shoulders",
+    "price": "$179.90 USD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://www.bauerfeind.us/shoulder-brace-omotrain/",
+    "source": "https://bauerfeind.com.au/products/omotrain-shoulder-brace",
+    "verified": "2026-12-23",
+    "image": "/products/8.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "OmoTrain shoulder support with a chest strap",
+    "seller": "Bauerfeind",
+    "priceChecked": "2026-12-24",
+    "description": "A shoulder sleeve that fastens around the upper body with a soft strap. The design leaves the front of the chest open and features a removable shoulder pad.",
+    "specifications": {
+      "Fit": "Works on either shoulder",
+      "Padding": "Removable Delta insert",
+      "Fastening": "Adjustable upper-body strap",
+      "Care": "Stretch knit, machine washable on a gentle cycle",
+      "Included": "One shoulder brace"
+    }
+  },
+  {
+    "id": 9,
+    "name": "EpiTrain",
+    "manufacturer": "Bauerfeind",
+    "category": "Elbow support",
+    "regions": [
+      "Elbows",
+      "Arms"
+    ],
+    "features": [
+      "Knitted sleeve",
+      "Elbow pads"
+    ],
+    "tags": [
+      "elbow",
+      "arm"
+    ],
+    "use": "Elbow support for elbows,arms",
+    "price": "$99.90 USD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://www.bauerfeind.us/elbow-brace-epitrain/",
+    "source": "https://bauerfeind.com.au/products/epitrain",
+    "verified": "2026-12-23",
+    "image": "/products/9.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "EpiTrain elbow sleeve on a bent arm",
+    "seller": "Bauerfeind",
+    "priceChecked": "2026-12-24",
+    "description": "A contoured pull-on sleeve with textured inserts on both sides of the elbow. A separate forearm strap is available from Bauerfeind.",
+    "specifications": {
+      "Fit": "The same sleeve fits either elbow",
+      "Options": "Size and color",
+      "Padding": "Two-part Epicon+ inserts",
+      "Care": "Machine-washable knit that wicks moisture",
+      "Included": "One elbow sleeve"
+    }
+  },
+  {
+    "id": 10,
+    "name": "Calf Compression Sleeves",
+    "manufacturer": "Bauerfeind",
+    "category": "Compression garment",
+    "regions": [
+      "Calves"
+    ],
+    "features": [
+      "Calf coverage",
+      "Graduated compression"
+    ],
+    "tags": [
+      "calf",
+      "muscle fatigue"
+    ],
+    "use": "Compression garment for calves",
+    "price": "$59.99 USD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://www.bauerfeind.us/calf-compression-sleeves-sports-compression-sleeves-lower-leg/",
+    "source": "https://bauerfeind.com.au/products/calf-compression-sleeve",
+    "verified": "2026-12-23",
+    "image": "/products/10.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "White Bauerfeind calf compression sleeves",
+    "seller": "Bauerfeind",
+    "priceChecked": "2026-12-24",
+    "description": "A pair of footless compression sleeves that cover the lower legs. Wide bands with silicone dots keep the sleeves in place during movement.",
+    "specifications": {
+      "Length": "Short, long or extra long",
+      "Compression": "20–30 mmHg",
+      "Fabric": "AirKnit microfiber with grip bands",
+      "Care": "Machine washable and tumble dryable",
+      "Included": "Two calf sleeves"
+    }
+  },
+  {
+    "id": 11,
+    "name": "Oura Ring 4",
+    "manufacturer": "Oura",
+    "category": "Smart ring",
+    "regions": [
+      "Hands"
+    ],
+    "features": [
+      "Sleep tracking",
+      "Heart rate",
+      "Readiness insights"
+    ],
+    "tags": [
+      "sleep",
+      "heart",
+      "health",
+      "recovery",
+      "wellness"
+    ],
+    "use": "Smart ring for hands",
+    "price": "$349 USD",
+    "subscription": "Membership for full insights. Check ring sizing.",
+    "fitting": "Membership for full insights. Check ring sizing.",
+    "url": "https://ouraring.com/store/rings/oura-ring-4/silver",
+    "source": "https://ouraring.com/store/rings/oura-ring-4",
+    "verified": "2026-12-23",
+    "image": "/products/11.webp",
+    "imageWidth": 700,
+    "imageHeight": 350,
+    "imageAlt": "Oura Ring 4 in silver",
+    "seller": "Oura",
+    "priceNote": "Full insights with membership at $5.99/month.",
+    "priceSource": "https://support.ouraring.com/hc/en-us/articles/4409086524819-Oura-Membership",
+    "priceChecked": "2026-12-24",
+    "description": "A titanium ring with sensors set into the inner surface. The Oura app combines sleep, activity and heart rate data into daily scores and longer-term trends.",
+    "specifications": {
+      "Finish": "Silver shown. Other finishes vary in price.",
+      "Size": "Whole sizes using Oura’s own sizing system",
+      "Battery": "5–8 days per charge, depending on size and use",
+      "Weight": "3.3–5.2 g, depending on ring size",
+      "Compatibility": "Oura app for iOS or Android",
+      "Included": "Ring, matching charging dock and USB-C cable"
+    }
+  },
+  {
+    "id": 12,
+    "name": "WHOOP One",
+    "manufacturer": "WHOOP",
+    "category": "Recovery monitor",
+    "regions": [
+      "Wrists"
+    ],
+    "features": [
+      "Sleep tracking",
+      "Recovery insights",
+      "Heart rate"
+    ],
+    "tags": [
+      "sleep",
+      "recovery",
+      "heart",
+      "activity",
+      "muscle fatigue"
+    ],
+    "use": "Recovery monitor for wrists",
+    "price": "$199/year USD",
+    "subscription": "Paid membership required.",
+    "fitting": "Paid membership required.",
+    "url": "https://www.whoop.com/us/en/one/",
+    "source": "https://www.whoop.com/us/en/one/",
+    "verified": "2026-12-23",
+    "image": "/products/12.webp",
+    "imageWidth": 400,
+    "imageHeight": 400,
+    "imageAlt": "WHOOP 5.0 One tracker with Jet Black band",
+    "seller": "WHOOP",
+    "priceChecked": "2026-12-24",
+    "description": "A wrist tracker bundled with a one-year WHOOP One membership. The app shows sleep patterns, daily strain and recovery scores alongside heart rate trends.",
+    "specifications": {
+      "Device": "WHOOP 5.0",
+      "Band": "Jet Black CoreKnit",
+      "Battery": "More than 14 days per charge, according to WHOOP",
+      "Charging": "Wired Basic Charger included",
+      "Plan": "12 months of WHOOP One membership with the device"
+    }
+  },
+  {
+    "id": 13,
+    "name": "Charge 6",
+    "manufacturer": "Fitbit",
+    "category": "Fitness tracker",
+    "regions": [
+      "Wrists"
+    ],
+    "features": [
+      "Heart rate sensor",
+      "Activity tracking",
+      "GPS"
+    ],
+    "tags": [
+      "activity",
+      "heart",
+      "health",
+      "sleep",
+      "wellness"
+    ],
+    "use": "Fitness tracker for wrists",
+    "price": "$159.95 USD",
+    "subscription": "Check phone compatibility and Premium feature access.",
+    "fitting": "Check phone compatibility and Premium feature access.",
+    "url": "https://store.google.com/us/product/fitbit_charge_6?hl=en-US",
+    "source": "https://store.google.com/us/product/fitbit_charge_6_specs?hl=en-US",
+    "verified": "2026-12-23",
+    "image": "/products/13.webp",
+    "imageWidth": 700,
+    "imageHeight": 524,
+    "imageAlt": "Fitbit Charge 6 with a coral band and champagne gold case",
+    "seller": "Google Store",
+    "priceChecked": "2026-12-24",
+    "description": "A wrist tracker with built-in GPS for recording routes, distance and pace. The Fitbit app brings workouts, sleep records and heart rate trends together.",
+    "specifications": {
+      "Band": "Small fits 5.1–6.7 in wrists, large fits 6.7–8.3 in",
+      "Colors": "Coral, porcelain or obsidian",
+      "Battery": "Up to 7 days, with approximately 2 hours for a full charge",
+      "Compatibility": "Fitbit app for iOS or Android",
+      "Included": "Tracker, both Infinity band sizes and charging cable"
+    }
+  },
+  {
+    "id": 14,
+    "name": "Apple Watch SE 3",
+    "manufacturer": "Apple",
+    "category": "Smartwatch",
+    "regions": [
+      "Wrists"
+    ],
+    "features": [
+      "Optical heart sensor",
+      "Sleep tracking",
+      "Workout tracking"
+    ],
+    "tags": [
+      "activity",
+      "sleep",
+      "heart",
+      "health",
+      "wellness"
+    ],
+    "use": "Smartwatch for wrists",
+    "price": "From $249 USD",
+    "subscription": "Requires a compatible iPhone.",
+    "fitting": "Requires a compatible iPhone.",
+    "url": "https://www.apple.com/shop/buy-watch/apple-watch-se",
+    "source": "https://www.apple.com/apple-watch-se-3/specs/",
+    "verified": "2026-12-23",
+    "image": "/products/14.webp",
+    "imageWidth": 700,
+    "imageHeight": 378,
+    "imageAlt": "Apple Watch SE 3 in starlight displaying a sleep score",
+    "seller": "Apple",
+    "priceChecked": "2026-12-24",
+    "description": "An aluminum smartwatch with an always-on display. It records workouts, heart rate and sleep, and pairs with an iPhone for notifications and app setup.",
+    "specifications": {
+      "Case": "40 mm or 44 mm, in midnight or starlight",
+      "Connectivity": "GPS or GPS + Cellular",
+      "Battery": "Up to 18 hours, or up to 32 in Low Power Mode",
+      "Compatibility": "Compatible iPhone required. Cellular service costs extra.",
+      "Included": "Watch, selected band and magnetic USB-C charging cable"
+    }
+  },
+  {
+    "id": 15,
+    "name": "vívoactive 5",
+    "manufacturer": "Garmin",
+    "category": "GPS smartwatch",
+    "regions": [
+      "Wrists"
+    ],
+    "features": [
+      "Sleep tracking",
+      "Heart rate",
+      "Activity tracking"
+    ],
+    "tags": [
+      "sleep",
+      "activity",
+      "heart",
+      "health",
+      "recovery"
+    ],
+    "use": "GPS smartwatch for wrists",
+    "price": null,
+    "subscription": "Check Garmin Connect compatibility.",
+    "fitting": "Check Garmin Connect compatibility.",
+    "url": "https://www.garmin.com/en-US/p/1057989/",
+    "source": "https://www.garmin.com/en-US/p/1057989/",
+    "verified": null
+  },
+  {
+    "id": 16,
+    "name": "General Purpose Gripping Aid",
+    "manufacturer": "Active Hands",
+    "category": "Adaptive grip glove",
+    "regions": [
+      "Hands"
+    ],
+    "features": [
+      "Wrist strap",
+      "Padded grip"
+    ],
+    "tags": [
+      "grip",
+      "hand",
+      "holding"
+    ],
+    "use": "Adaptive grip glove for hands",
+    "price": "$109.95 USD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://www.activehands.com/product/general-purpose-gripping-aid/",
+    "source": "https://www.activehands.com/product/general-purpose-gripping-aid/",
+    "verified": "2026-12-23",
+    "image": "/products/16.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "Active Hands General Purpose Gripping Aid in black and pink trim options",
+    "seller": "Active Hands",
+    "priceChecked": "2026-12-24",
+    "description": "A padded grip aid that wraps around the wrist and hand. The upper strap holds an object against the palm, with a separate strap to adjust the wrist fit.",
+    "specifications": {
+      "Hand": "Left or right",
+      "Sizes": "Small, standard or large",
+      "Materials": "Neoprene padding and webbing",
+      "Care": "Machine washable",
+      "Included": "One gripping aid, sold individually"
+    }
+  },
+  {
+    "id": 17,
+    "name": "Small Item Gripping Aid",
+    "manufacturer": "Active Hands",
+    "category": "Fine motor aid",
+    "regions": [
+      "Hands"
+    ],
+    "features": [
+      "Hand strap",
+      "Small object holder"
+    ],
+    "tags": [
+      "grip",
+      "hand",
+      "writing"
+    ],
+    "use": "Fine motor aid for hands",
+    "price": "$109.95 USD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://www.activehands.com/product/small-item-aid/",
+    "source": "https://www.activehands.com/product/small-item-aid/",
+    "verified": "2026-12-23",
+    "image": "/products/17.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "Small Item Gripping Aid holding a pencil, with interchangeable holders",
+    "seller": "Active Hands",
+    "priceChecked": "2026-12-24",
+    "description": "A glove with a detachable palm pad for holding narrow items such as a pen or toothbrush. A small clamp secures the item and can move with the pad from one task to the next.",
+    "specifications": {
+      "Fit": "Left or right hand, with size options",
+      "Glove": "Neoprene with two adjustable straps",
+      "Holder": "Plastic clamp with ribbon pull loops",
+      "Included": "One glove and one palm pad",
+      "Accessories": "Extra pads available separately in packs of two"
+    }
+  },
+  {
+    "id": 18,
+    "name": "Cutlery with Loops",
+    "manufacturer": "Active Hands",
+    "category": "Dining aid",
+    "regions": [
+      "Hands"
+    ],
+    "features": [
+      "Loop handles",
+      "Adapted utensils"
+    ],
+    "tags": [
+      "grip",
+      "hand",
+      "eating"
+    ],
+    "use": "Dining aid for hands",
+    "price": "$37.95–$44.95 USD",
+    "subscription": "Check manufacturer",
+    "fitting": "Review size and fit with a clinician before use.",
+    "url": "https://www.activehands.com/product/cutlery-with-loops/",
+    "source": "https://www.activehands.com/product/cutlery-with-loops/",
+    "verified": "2026-12-23",
+    "image": "/products/18.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "Knife, fork and spoon with adaptive metal loops",
+    "seller": "Active Hands",
+    "priceChecked": "2026-12-24",
+    "description": "Individual utensils with flexible loops on each side of the handle. The loops adjust around the thumb and finger, and each piece has its own weight and price.",
+    "specifications": {
+      "Forks": "Small fork 35 g, regular fork 55 g",
+      "Spoon": "70 g",
+      "Knives": "Regular knife 115 g, steak knife 90 g",
+      "Set option": "Everyday set sold separately with a fork, knife, spoon and pouch",
+      "Returns": "Active Hands accepts returns only for faulty or broken pieces"
+    }
+  },
+  {
+    "id": 19,
+    "name": "UPRIGHT GO 2",
+    "manufacturer": "UPRIGHT",
+    "category": "Posture sensor",
+    "regions": [
+      "Upper back"
+    ],
+    "features": [
+      "Vibration feedback",
+      "Posture tracking"
+    ],
+    "tags": [
+      "upper back",
+      "posture"
+    ],
+    "use": "Posture sensor for upper back",
+    "price": "$79 USD",
+    "subscription": "Check adhesive tolerance and app compatibility.",
+    "fitting": "Check adhesive tolerance and app compatibility.",
+    "url": "https://store.uprightpose.com/products/upright-go2",
+    "source": "https://www.uprightpose.com/upright-go2/",
+    "verified": "2026-12-23",
+    "image": "/products/19.webp",
+    "imageWidth": 306,
+    "imageHeight": 574,
+    "imageAlt": "White UPRIGHT GO 2 posture sensor",
+    "seller": "UPRIGHT",
+    "priceChecked": "2026-12-24",
+    "description": "A small sensor worn on the upper back that vibrates when it detects a change in posture. The companion app records sessions and offers nine training plans.",
+    "specifications": {
+      "Mount": "Adhesive pads or a separately sold necklace",
+      "Sensors": "Two posture sensors",
+      "Battery": "Up to 12 days at 3 hours of use per day",
+      "Compatibility": "Free UPRIGHT app for iOS and Android",
+      "Included": "Trainer, 10 adhesive pads, hard case and USB-C cable"
+    }
+  },
+  {
+    "id": 20,
+    "name": "Maxi Pro",
+    "manufacturer": "Bellman & Symfon",
+    "category": "Personal amplifier",
+    "regions": [
+      "Head"
+    ],
+    "features": [
+      "Sound amplification",
+      "Bluetooth"
+    ],
+    "tags": [
+      "hearing"
+    ],
+    "use": "Personal amplifier for head",
+    "price": "$239.95 USD",
+    "subscription": "Discuss hearing changes with an audiologist.",
+    "fitting": "Discuss hearing changes with an audiologist.",
+    "url": "https://us.bellman.com/products/maxi-pro",
+    "source": "https://us.bellman.com/products/maxi-pro",
+    "verified": "2026-12-23",
+    "image": "/products/20.webp",
+    "imageWidth": 700,
+    "imageHeight": 700,
+    "imageAlt": "Maxi Pro personal amplifier with packaging",
+    "seller": "Bellman",
+    "priceChecked": "2026-12-24",
+    "description": "A portable amplifier with a built-in microphone for nearby conversations and Bluetooth for phone calls. Separate controls adjust the sound level and tone.",
+    "specifications": {
+      "Connections": "Bluetooth and 3.5 mm stereo jack",
+      "Battery": "Up to 70 hours, with about 3 hours to recharge",
+      "Size": "5.5 × 1.8 × 1.1 in, 4.3 oz",
+      "Included": "Amplifier, headphones, earbuds, clip, lanyard, power adapter and USB cable",
+      "TV audio": "Requires a separate BE2022 TV Streamer"
+    }
+  },
+  {
+    "id": 21,
+    "name": "Neural Sleeve",
+    "manufacturer": "Cionic",
+    "category": "Walking assistance",
+    "regions": [
+      "Legs"
+    ],
+    "features": [
+      "Movement sensors",
+      "Electrical stimulation"
+    ],
+    "tags": [
+      "mobility",
+      "walking",
+      "rehabilitation",
+      "balance"
+    ],
+    "use": "Walking assistance for legs",
+    "price": "$300 down USD",
+    "subscription": "Prescription and professional assessment required. Check service fees.",
+    "fitting": "Prescription and professional assessment required. Check service fees.",
+    "url": "https://www.cionic.com/neuralsleeve",
+    "source": "https://www.cionic.com/neuralsleeve",
+    "verified": "2026-12-23",
+    "image": "/products/21.webp",
+    "imageWidth": 634,
+    "imageHeight": 700,
+    "imageAlt": "Cionic Neural Sleeve worn from the thigh to the ankle",
+    "seller": "Cionic",
+    "priceNote": "Prescription required. $275/month for 12 months, then optional coverage at $125/month.",
+    "priceSource": "https://www.cionic.com/faq",
+    "priceChecked": "2026-12-24",
+    "description": "A prescription leg sleeve that detects movement and coordinates electrical stimulation with each step. Cionic provides setup and ongoing support through its mobility specialists.",
+    "specifications": {
+      "Model": "Neural Sleeve 2",
+      "Availability": "United States only, by prescription",
+      "Technology": "Movement sensors with motor and sensory stimulation",
+      "First year": "One sleeve, electrodes, specialist support and warranty repairs",
+      "After year one": "Optional monthly coverage or individually priced services"
+    }
+  }
+]
