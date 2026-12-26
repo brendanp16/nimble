@@ -115,7 +115,6 @@ input{width:18px;height:18px;accent-color:var(--action)}
 #count:empty{display:none}
 #count{color:var(--muted);font-variant-numeric:tabular-nums}
 #choices h3{margin:20px 0 4px;font-size:var(--text-md);font-weight:600;letter-spacing:-.015em}
-.gap{margin:16px 0 8px;color:var(--muted)}
 #jointField{grid-column:1/-1;display:flex;gap:16px;align-items:center;font-weight:600;color:var(--text)}
 #joint{background:var(--button);border:1px solid #627894;width:auto;min-height:44px;padding:8px;appearance:auto;font-weight:400}
 .separate{color:var(--blue);text-align:left;text-decoration:underline;text-underline-offset:4px;justify-content:flex-start}

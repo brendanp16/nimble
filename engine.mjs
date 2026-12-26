@@ -11,7 +11,7 @@ const rules={
  'muscle fatigue':/muscle fatigue/,sleep:/sleep|insomnia|rest at night/,heart:/heart|pulse/,
  activity:/activity|steps|workout|fitness/,health:/health|vitals/,recovery:/recovery/,wellness:/wellness/,
  grip:/grip|grasp|holding|hold /,hand:/\bhand|finger/,eating:/eating|utensil/,writing:/writ/,
- 'upper back':/upper back/,posture:/posture/,hearing:/\bhear(ing)?\b|deaf/,rehabilitation:/rehab/
+ 'upper back':/upper back/,neck:/\bneck\b/,hip:/\bhips?\b|sacroiliac/,foot:/\b(feet|foot|heels?)\b/,posture:/posture/,hearing:/\bhear(ing)?\b|deaf/,rehabilitation:/rehab/
 }
 const goals={
  'Back discomfort':['back discomfort'],'Joint discomfort':['joint'],'Mobility limitations':['mobility'],
@@ -20,7 +20,8 @@ const goals={
  'Sleep tracking':['sleep'],'Health monitoring':['health'],'Activity tracking':['activity'],
  'Hearing accessibility':['hearing'],'General wellness':['wellness'],'Limited grip':['grip'],
  'Holding objects':['holding'],'Writing':['writing'],'Eating':['eating'],'Posture feedback':['posture'],
- 'Neck discomfort':[],'Upper back discomfort':[],'Sitting for long periods':['sitting'],
+ 'Neck discomfort':['neck discomfort'],'Upper back discomfort':['upper back discomfort'],
+ 'Hip discomfort':['hip discomfort'],'Foot discomfort':['foot discomfort'],'Sitting for long periods':['sitting'],
  'Stability concerns':['stability'],'Walking difficulty':['walking'],'Joint stiffness':['stiffness'],
  'Limited mobility':['mobility'],'General physical support':[]
 }
@@ -71,10 +72,10 @@ export async function match(input,selection){
  if(!candidates.length)return {question:region?'There are no products listed for this region. Choose another region or search by concern.':clarify.question}
  if(structured)return selectionResults(localPicks(candidates,concerns),concerns)
  const tags=Object.keys(rules).filter(t=>rules[t].test(s))
- if(/\b(hips?|feet|foot|neck|head)\b/.test(s)&&!tags.some(t=>['hearing','activity','sleep','posture','walking'].includes(t)))return {question:'No direct matches. Select a related concern or try a different region.'}
+ if(/\bhead\b/.test(s)&&!tags.some(t=>['hearing','activity','sleep','posture','walking'].includes(t)))return {question:'No direct matches. Select a related concern or try a different region.'}
  if(s==='joint discomfort')return {question:'Choose a joint on the body map.'}
  if(!tags.length)return clarify
- const focus=tags.filter(t=>['lower back','upper back','knee','ankle','wrist','elbow','shoulder','hand','grip','hearing','calf'].includes(t))
+ const focus=tags.filter(t=>['lower back','upper back','knee','ankle','wrist','elbow','shoulder','hand','grip','hearing','calf','neck','hip','foot'].includes(t))
  const items=products.map(p=>{
   const hits=p.tags.filter(t=>tags.includes(t))
   const score=hits.length+hits.filter(t=>focus.includes(t)).length*5

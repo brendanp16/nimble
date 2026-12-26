@@ -855,5 +855,602 @@
       "First year": "One sleeve, electrodes, specialist support and warranty repairs",
       "After year one": "Optional monthly coverage or individually priced services"
     }
+  },
+  {
+    "id": 22,
+    "name": "Soft Cervical Collar",
+    "manufacturer": "Thermoskin",
+    "category": "Soft neck collar",
+    "regions": [
+      "Neck"
+    ],
+    "features": [
+      "Soft foam",
+      "Adjustable closure"
+    ],
+    "tags": [
+      "neck",
+      "neck discomfort"
+    ],
+    "use": "Soft neck collar for neck",
+    "price": "$19.95 USD",
+    "subscription": "None",
+    "fitting": "Ask a clinician whether a collar is suitable and how long to wear it.",
+    "url": "https://www.performancehealth.com/thermoskin-soft-cervical-collar-white-osfm",
+    "source": "https://www.performancehealth.com/thermoskin-soft-cervical-collar-white-osfm",
+    "verified": "2026-12-26",
+    "seller": "Performance Health",
+    "priceChecked": "2026-12-26",
+    "description": "A soft foam and cotton collar that wraps around the neck and limits movement. The adjustable closure lets one size fit most people.",
+    "specifications": {
+      "Material": "Foam and cotton",
+      "Collar height": "10.5 cm",
+      "Size": "One size fits most",
+      "Closure": "Adjustable",
+      "Color": "White"
+    }
+  },
+  {
+    "id": 23,
+    "name": "Universal Cervical Collar",
+    "manufacturer": "Sammons Preston",
+    "category": "Contoured neck collar",
+    "regions": [
+      "Neck"
+    ],
+    "features": [
+      "Contoured shape",
+      "Cotton sleeves"
+    ],
+    "tags": [
+      "neck",
+      "neck discomfort"
+    ],
+    "use": "Contoured neck collar for neck",
+    "price": "$12.60 USD",
+    "subscription": "None",
+    "fitting": "Ask a clinician whether a collar is suitable and how long to wear it.",
+    "url": "https://www.performancehealth.com/sammons-preston-universal-cervical-collars",
+    "source": "https://www.performancehealth.com/sammons-preston-universal-cervical-collars",
+    "verified": "2026-12-26",
+    "seller": "Performance Health",
+    "priceChecked": "2026-12-26",
+    "description": "A contoured collar with a cutout that makes room for the chin. It comes with two cotton stockinette sleeves to cover the collar.",
+    "specifications": {
+      "Shape": "Contoured",
+      "Chin cutout": "2.5 in",
+      "Cover": "100% cotton stockinette",
+      "Included": "Collar and two sleeves",
+      "Origin": "Made in the USA"
+    }
+  },
+  {
+    "id": 24,
+    "name": "Serola Sacroiliac Belt",
+    "manufacturer": "Serola Biomechanics",
+    "category": "Sacroiliac belt",
+    "regions": [
+      "Hips"
+    ],
+    "features": [
+      "Two-layer compression",
+      "No buckles or pads"
+    ],
+    "tags": [
+      "hip",
+      "hip discomfort",
+      "stability"
+    ],
+    "use": "Sacroiliac belt for hips",
+    "price": "$50.96 USD",
+    "subscription": "None",
+    "fitting": "Measure around the hips, not the waist, to choose a size.",
+    "url": "https://www.serola.net/product/serola-sacroiliac-belt/",
+    "source": "https://www.serola.net/product/serola-sacroiliac-belt/",
+    "verified": "2026-12-26",
+    "seller": "Serola",
+    "priceNote": "Sale price. Regularly $59.95. Custom sizes cost more.",
+    "priceChecked": "2026-12-26",
+    "description": "A belt worn around the hips, not the waist. A non-elastic layer limits stretch and an elastic layer adds compression around the sacroiliac joints.",
+    "specifications": {
+      "Position": "Around the hips",
+      "Layer one": "Non-elastic, limits stretch",
+      "Layer two": "Elastic, adds compression",
+      "Sizes": "Small to X-Large, for 30–52 in hips",
+      "Custom size": "Available below 30 in or above 52 in"
+    }
+  },
+  {
+    "id": 25,
+    "name": "Sacroiliac Belt",
+    "manufacturer": "SI-LOC",
+    "category": "Sacroiliac belt",
+    "regions": [
+      "Hips"
+    ],
+    "features": [
+      "Low-profile fit",
+      "Double closure"
+    ],
+    "tags": [
+      "hip",
+      "hip discomfort",
+      "stability"
+    ],
+    "use": "Sacroiliac belt for hips",
+    "price": "$68.43–$71.31 USD",
+    "subscription": "None",
+    "fitting": "Check the seller’s size chart before use.",
+    "url": "https://www.performancehealth.com/si-loc-sacroiliac-belts",
+    "source": "https://www.performancehealth.com/si-loc-sacroiliac-belts",
+    "verified": "2026-12-26",
+    "seller": "Performance Health",
+    "priceChecked": "2026-12-26",
+    "description": "A low-profile belt that gives gentle to mild compression around the sacroiliac joints, hips and lower back. The breathable design fits under clothing.",
+    "specifications": {
+      "Compression": "Gentle to mild",
+      "Closure": "Two hook-and-loop fastenings",
+      "Small/Medium": "30–46 in",
+      "Large/X-Large": "47–60 in",
+      "Latex": "Latex free"
+    }
+  },
+  {
+    "id": 26,
+    "name": "Advantage Night Splint",
+    "manufacturer": "DonJoy",
+    "category": "Foot splint for sleep",
+    "regions": [
+      "Feet"
+    ],
+    "features": [
+      "Padded rigid shell",
+      "Adjustable straps"
+    ],
+    "tags": [
+      "foot",
+      "foot discomfort"
+    ],
+    "use": "Foot splint for sleep for feet",
+    "price": "$32.99 USD",
+    "subscription": "None",
+    "fitting": "Choose a size by shoe size. Do not walk in the splint.",
+    "url": "https://www.donjoystore.com/catalog/product/view/id/21335/s/donjoy-advantage-plantar-fasciitis-night-splint/category/2153",
+    "source": "https://www.donjoystore.com/catalog/product/view/id/21335/s/donjoy-advantage-plantar-fasciitis-night-splint/category/2153",
+    "verified": "2026-12-26",
+    "seller": "DonJoy Store",
+    "priceNote": "Sale price. Regularly $36.99.",
+    "priceChecked": "2026-12-26",
+    "description": "A splint worn over the top of the foot and shin during sleep. The padded shell holds the foot at a 90-degree angle. It is not made for walking or bearing weight.",
+    "specifications": {
+      "Shell": "Rigid, along the top of the foot",
+      "Padding": "Foam",
+      "Closure": "Two soft straps",
+      "Fit": "Left or right foot",
+      "Small/Medium": "Women’s 6–10, men’s 5–9",
+      "Large/X-Large": "Women’s 10.5–15, men’s 9.5–14"
+    }
+  },
+  {
+    "id": 27,
+    "name": "AirHeel",
+    "manufacturer": "Aircast",
+    "category": "Arch and heel support",
+    "regions": [
+      "Feet"
+    ],
+    "features": [
+      "Arch and heel aircells",
+      "Adjustable strap"
+    ],
+    "tags": [
+      "foot",
+      "foot discomfort"
+    ],
+    "use": "Arch and heel support for feet",
+    "price": "$35.09 USD",
+    "subscription": "None",
+    "fitting": "Check the seller’s size chart before use.",
+    "url": "https://www.donjoystore.com/aircast-airheel-ankle-brace",
+    "source": "https://www.donjoystore.com/aircast-airheel-ankle-brace",
+    "verified": "2026-12-26",
+    "seller": "DonJoy Store",
+    "priceNote": "Sale price. Regularly $38.99. Some options were out of stock when checked.",
+    "priceChecked": "2026-12-26",
+    "description": "A fabric support with two connected aircells, one under the arch and one behind the heel. Each step moves air between them to create pulsing compression.",
+    "specifications": {
+      "Fabric": "Breathable, latex-free spandex",
+      "Aircells": "Under the arch and behind the heel",
+      "Closure": "One hook-and-loop strap",
+      "Stabilizers": "Two removable plastic stays",
+      "Fit": "Left or right foot",
+      "Sizes": "Small to Large, by shoe size"
+    }
+  },
+  {
+    "id": 28,
+    "name": "Foot-Up",
+    "manufacturer": "Össur",
+    "category": "Drop foot support",
+    "regions": [
+      "Feet"
+    ],
+    "features": [
+      "Ankle wrap",
+      "Quick-release clip"
+    ],
+    "tags": [
+      "foot",
+      "walking"
+    ],
+    "use": "Drop foot support for feet",
+    "price": "$174.96 USD",
+    "subscription": "None",
+    "fitting": "Ask a clinician about the cause of drop foot and the right fit.",
+    "url": "https://www.performancehealth.com/ossur-foot-up",
+    "source": "https://www.performancehealth.com/ossur-foot-up",
+    "verified": "2026-12-26",
+    "seller": "Performance Health",
+    "priceNote": "Prices vary between sellers.",
+    "priceChecked": "2026-12-26",
+    "description": "A lightweight ankle wrap that clips to a plastic inlay under the shoelaces. It supports the front of the foot as it lifts during a step.",
+    "specifications": {
+      "Type": "Lightweight ankle-foot orthosis",
+      "Inlay": "Plastic, between the shoe tongue and laces",
+      "Attachment": "Quick-release clip",
+      "Sizing": "By ankle circumference"
+    }
+  },
+  {
+    "id": 29,
+    "name": "Adjustable Posture Support",
+    "manufacturer": "Thermoskin",
+    "category": "Posture brace",
+    "regions": [
+      "Upper back"
+    ],
+    "features": [
+      "Backpack-style straps",
+      "Adjustable side tabs"
+    ],
+    "tags": [
+      "upper back",
+      "upper back discomfort",
+      "sitting"
+    ],
+    "use": "Posture brace for upper back",
+    "price": "$24.95 USD",
+    "subscription": "None",
+    "fitting": "Follow the seller’s wear-time guidance and loosen it if it feels tight.",
+    "url": "https://www.performancehealth.com/thermoskin-adjustable-posture-support-black-osfm",
+    "source": "https://www.performancehealth.com/thermoskin-adjustable-posture-support-black-osfm",
+    "verified": "2026-12-26",
+    "seller": "Performance Health",
+    "priceChecked": "2026-12-26",
+    "description": "A strap brace that goes on like a backpack and fastens around the waist. Elastic side tabs adjust how firmly it draws the shoulders back.",
+    "specifications": {
+      "Material": "Nylon, polyester and spandex",
+      "Size": "One size fits most",
+      "Pads": "Removable shoulder pads",
+      "Adjustment": "Elastic side tabs",
+      "Wear time": "1–3 hours at a time, per the seller",
+      "Color": "Black"
+    }
+  },
+  {
+    "id": 30,
+    "name": "Sully Shoulder Brace",
+    "manufacturer": "DonJoy",
+    "category": "Shoulder stabilizer",
+    "regions": [
+      "Shoulders"
+    ],
+    "features": [
+      "Elastic strap system",
+      "Neoprene compression"
+    ],
+    "tags": [
+      "shoulder",
+      "stability"
+    ],
+    "use": "Shoulder stabilizer for shoulders",
+    "price": "$162.89 USD",
+    "subscription": "None",
+    "fitting": "Measure the chest and upper arm. Ask a clinician how to position the straps.",
+    "url": "https://www.donjoystore.com/saunders-sully-shoulder-support",
+    "source": "https://www.donjoystore.com/saunders-sully-shoulder-support",
+    "verified": "2026-12-26",
+    "seller": "DonJoy Store",
+    "priceNote": "Sale price. Regularly $180.99. Some options were out of stock when checked.",
+    "priceChecked": "2026-12-26",
+    "description": "A neoprene shoulder brace with elastic straps you can position to assist or limit movement. It is a flexible support, not a rigid immobilizer.",
+    "specifications": {
+      "Material": "Perforated 4 mm neoprene",
+      "Closure": "Hook-and-loop",
+      "Support": "Repositionable elastic straps",
+      "Sizes": "X-Small to X-Large, for 34–51 in chests",
+      "Prescription": "Not required"
+    }
+  },
+  {
+    "id": 31,
+    "name": "Advantage Golf/Tennis Elbow Strap",
+    "manufacturer": "DonJoy",
+    "category": "Elbow strap",
+    "regions": [
+      "Elbows"
+    ],
+    "features": [
+      "Molded pressure pad",
+      "Adjustable strap"
+    ],
+    "tags": [
+      "elbow",
+      "joint"
+    ],
+    "use": "Elbow strap for elbows",
+    "price": "$9.99 USD",
+    "subscription": "None",
+    "fitting": "Check the seller’s size chart before use.",
+    "url": "https://www.donjoystore.com/donjoy-advantage-tennis-golf-elbow-strap",
+    "source": "https://www.donjoystore.com/donjoy-advantage-tennis-golf-elbow-strap",
+    "verified": "2026-12-26",
+    "seller": "DonJoy Store",
+    "priceNote": "Sale price. Regularly $11.99.",
+    "priceChecked": "2026-12-26",
+    "description": "A slim strap worn on the forearm just below the elbow. A molded pad focuses compression on one spot.",
+    "specifications": {
+      "Material": "Neoprene",
+      "Pad": "Molded compression pad",
+      "Closure": "Adjustable wrap-around fastening",
+      "Size": "One size, for 7–14 in",
+      "Fit": "Left or right arm"
+    }
+  },
+  {
+    "id": 32,
+    "name": "Advantage Compression Arm Sleeves",
+    "manufacturer": "DonJoy",
+    "category": "Compression sleeves",
+    "regions": [
+      "Arms"
+    ],
+    "features": [
+      "Full-length compression",
+      "Four-way stretch"
+    ],
+    "tags": [
+      "arm",
+      "muscle fatigue"
+    ],
+    "use": "Compression sleeves for arms",
+    "price": "$18.99 USD",
+    "subscription": "None",
+    "fitting": "Check the seller’s size chart before use.",
+    "url": "https://www.donjoystore.com/donjoy-advantage-performance-compression-arm-sleeves-pair",
+    "source": "https://www.donjoystore.com/donjoy-advantage-performance-compression-arm-sleeves-pair",
+    "verified": "2026-12-26",
+    "seller": "DonJoy Store",
+    "priceNote": "Sale price. Regularly $20.99.",
+    "priceChecked": "2026-12-26",
+    "description": "A pair of full-length compression sleeves for training and daily activity. They slip on without fasteners and include reflective details.",
+    "specifications": {
+      "Fabric": "Four-way stretch with expansion panels",
+      "Closure": "Slip-on",
+      "Small/Medium": "10–13 in around the mid-bicep",
+      "Large/X-Large": "13–16 in around the mid-bicep",
+      "Included": "Two sleeves"
+    }
+  },
+  {
+    "id": 33,
+    "name": "ComfortFORM Wrist Support",
+    "manufacturer": "DonJoy",
+    "category": "Wrist splint",
+    "regions": [
+      "Wrists"
+    ],
+    "features": [
+      "Palm and back stays",
+      "Adjustable straps"
+    ],
+    "tags": [
+      "wrist",
+      "stability"
+    ],
+    "use": "Wrist splint for wrists",
+    "price": "$18.89 USD",
+    "subscription": "None",
+    "fitting": "Check the seller’s size chart before use.",
+    "url": "https://www.donjoystore.com/donjoy-comfortform-wrist-support",
+    "source": "https://www.donjoystore.com/donjoy-comfortform-wrist-support",
+    "verified": "2026-12-26",
+    "seller": "DonJoy Store",
+    "priceNote": "Sale price. Regularly $20.99.",
+    "priceChecked": "2026-12-26",
+    "description": "A lightweight wrist splint with stays on the palm and back of the hand that limit how far the wrist bends. Straps adjust the fit.",
+    "specifications": {
+      "Palm stay": "Aluminum",
+      "Back stay": "Yes",
+      "Closure": "Adjustable straps",
+      "Material": "Lightweight and durable",
+      "Sizes": "X-Small to X-Large, for wrists under 5.5 in to over 8.5 in"
+    }
+  },
+  {
+    "id": 34,
+    "name": "MetaGrip Thumb Brace",
+    "manufacturer": "Push",
+    "category": "Thumb brace",
+    "regions": [
+      "Hands",
+      "Wrists"
+    ],
+    "features": [
+      "Metal insert",
+      "Double straps"
+    ],
+    "tags": [
+      "hand",
+      "wrist",
+      "joint",
+      "stability"
+    ],
+    "use": "Thumb brace for hands and wrists",
+    "price": "$128.15–$128.16 USD",
+    "subscription": "None",
+    "fitting": "Check the seller’s size chart before use.",
+    "url": "https://www.performancehealth.com/push-metagrip-thumb-cmc-orthosis-brace",
+    "source": "https://www.performancehealth.com/push-metagrip-thumb-cmc-orthosis-brace",
+    "verified": "2026-12-26",
+    "seller": "Performance Health",
+    "priceChecked": "2026-12-26",
+    "description": "A slim brace that supports the joint at the base of the thumb while leaving other joints free to move. It can be worn under a glove.",
+    "specifications": {
+      "Support": "Base of the thumb and palm",
+      "Insert": "Metal, shaped to the thumb",
+      "Closure": "Double straps",
+      "Fit": "Separate left and right versions",
+      "Sizing": "By hand circumference below the knuckles",
+      "Care": "Hand or machine wash"
+    }
+  },
+  {
+    "id": 35,
+    "name": "Therapeutic Gloves",
+    "manufacturer": "Isotoner",
+    "category": "Compression gloves",
+    "regions": [
+      "Hands"
+    ],
+    "features": [
+      "Open fingertips",
+      "Outside seams"
+    ],
+    "tags": [
+      "hand",
+      "joint"
+    ],
+    "use": "Compression gloves for hands",
+    "price": "$27.99–$28.53 USD",
+    "subscription": "None",
+    "fitting": "Ask a clinician whether this compression level is suitable for you.",
+    "url": "https://www.performancehealth.com/isotoner-therapeutic-gloves-blk-prs",
+    "source": "https://www.performancehealth.com/isotoner-therapeutic-gloves-blk-prs",
+    "verified": "2026-12-26",
+    "seller": "Performance Health",
+    "priceChecked": "2026-12-26",
+    "description": "A pair of compression gloves with open fingertips for tasks such as typing, reading and gardening. The seams sit on the outside, away from the skin.",
+    "specifications": {
+      "Compression": "Moderate, 23–32 mmHg",
+      "Fingers": "Open, with finished edges",
+      "Seams": "On the outside",
+      "Wear": "Day or night",
+      "Color": "Black",
+      "Included": "One pair"
+    }
+  },
+  {
+    "id": 36,
+    "name": "Airsport Ankle Brace",
+    "manufacturer": "Aircast",
+    "category": "Ankle brace",
+    "regions": [
+      "Ankles"
+    ],
+    "features": [
+      "Semi-rigid shell",
+      "Cross strap"
+    ],
+    "tags": [
+      "ankle",
+      "stability"
+    ],
+    "use": "Ankle brace for ankles",
+    "price": "$39.59 USD",
+    "subscription": "None",
+    "fitting": "Check the seller’s size chart before use.",
+    "url": "https://www.donjoystore.com/aircastr-airsport-ankle-brace",
+    "source": "https://www.donjoystore.com/aircastr-airsport-ankle-brace",
+    "verified": "2026-12-26",
+    "seller": "DonJoy Store",
+    "priceNote": "Sale price. Regularly $43.99.",
+    "priceChecked": "2026-12-26",
+    "description": "A step-in ankle brace with a semi-rigid shell and foam-filled aircells. A cross strap helps hold the heel in place, and the brace is worn with a lace-up shoe.",
+    "specifications": {
+      "Shell": "Semi-rigid, encased",
+      "Padding": "Foam-filled aircells",
+      "Closure": "Achilles strap and cross strap",
+      "Sizes": "X-Small to X-Large, by shoe size",
+      "Care": "Hand wash and air dry"
+    }
+  },
+  {
+    "id": 37,
+    "name": "Enhance Select M1",
+    "manufacturer": "Jabra",
+    "category": "Over-the-counter hearing aids",
+    "regions": [
+      "Head"
+    ],
+    "features": [
+      "Rechargeable",
+      "Bluetooth LE Audio"
+    ],
+    "tags": [
+      "hearing"
+    ],
+    "use": "Over-the-counter hearing aids for head",
+    "price": "$1,195 USD",
+    "subscription": "None",
+    "fitting": "Take the maker’s online hearing check before buying.",
+    "url": "https://www.jabraenhance.com/product/enhanceselectm1",
+    "source": "https://www.jabraenhance.com/product/enhanceselectm1",
+    "verified": "2026-12-26",
+    "seller": "Jabra Enhance",
+    "priceNote": "Price per pair.",
+    "priceChecked": "2026-12-26",
+    "description": "A pair of rechargeable, self-fitting hearing aids sold over the counter. They support Bluetooth LE Audio and Auracast.",
+    "specifications": {
+      "Battery": "Up to 24 hours from a 3-hour charge",
+      "Quick charge": "2.5 hours from 10 minutes",
+      "Case": "Holds three full charges",
+      "Weight": "2.12 g each",
+      "Included": "Desktop charger, cleaning tools and extra domes",
+      "Trial": "100 days"
+    }
+  },
+  {
+    "id": 38,
+    "name": "Muse S Athena",
+    "manufacturer": "Muse",
+    "category": "Sleep headband",
+    "regions": [
+      "Head"
+    ],
+    "features": [
+      "Sleep stage tracking",
+      "Brain activity sensors"
+    ],
+    "tags": [
+      "sleep"
+    ],
+    "use": "Sleep headband for head",
+    "price": "$474.99 USD",
+    "subscription": "Some app features may need a paid subscription. Check with the maker.",
+    "fitting": "Check the size guide and app compatibility before buying.",
+    "url": "https://store.mayoclinic.com/muse-s-athena-headband.html",
+    "source": "https://store.mayoclinic.com/muse-s-athena-headband.html",
+    "verified": "2026-12-26",
+    "seller": "Mayo Clinic Store",
+    "priceChecked": "2026-12-26",
+    "description": "A soft fabric headband for day and night use. EEG sensors measure brain activity, and the headband tracks light, deep and REM sleep.",
+    "specifications": {
+      "Sensing": "EEG, heart rate and breathing",
+      "Sleep stages": "Light, deep and REM",
+      "Material": "Soft fabric",
+      "Power": "Rechargeable battery",
+      "Payment": "HSA and FSA eligible"
+    }
   }
 ]

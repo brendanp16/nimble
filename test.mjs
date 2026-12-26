@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {match} from './engine.mjs'
 import catalog from './catalog.json' with {type:'json'}
 import {server} from './server.mjs'
+import {regions} from './public/shared.mjs'
 import {once} from 'node:events'
 const require=createRequire(import.meta.url)
 const {chromium}=require('playwright')
@@ -15,15 +16,20 @@ for(const [s,id] of [['lower back hurts',0],['knee stability walking',3],['gripp
 assert((await match('chest pain')).alert)
 assert((await match('help me')).question)
 for(const [input,ids] of [
- ['Upper back, Upper back discomfort',[19]],['Arms, Joint discomfort',[9]],
- ['Wrists, Joint stiffness',[7]],['Knees, Joint stiffness',[4,3,5]],
+ ['Upper back, Upper back discomfort',[29,19]],['Arms, Joint discomfort',[9,32]],['Arms, Muscle fatigue',[32,9]],
+ ['Neck, Neck discomfort',[22,23]],['Hips, Hip discomfort',[24,25]],['Feet, Foot discomfort',[26,27,28]],['Feet, Walking difficulty',[28,26,27]],
+ ['Shoulders, Stability concerns',[30,8]],['Elbows, Joint discomfort',[31,9]],['Ankles, Stability concerns',[6,36]],
+ ['Wrists, Stability concerns',[33,34,7]],['Hands, Joint discomfort',[34,35,16]],['Head, Sleep tracking',[38,20,37]],
+ ['Wrists, Joint stiffness',[7,33,34]],['Knees, Joint stiffness',[4,3,5]],
  ['Hands, Eating',[18,16,17]]
 ]){
  const result=await match(input)
  assert.deepEqual(result.items.map(p=>p.id),ids)
  assert(result.items.every(p=>p.regions.includes(input.split(',')[0])))
 }
-assert((await match('Neck, Neck discomfort')).question)
+for(const [text,id] of [['neck hurts',22],['hip pain',24],['heel hurts',26]])assert.equal((await match(text)).items[0].id,id)
+// Every area on the map should lead to at least one product.
+for(const region of regions)assert((await match(region,{region,concerns:[]})).items?.length,region)
 const combined=await match('Sleep tracking, Hearing accessibility')
 assert.deepEqual(combined.unmet,[])
 assert.deepEqual(combined.items.map(p=>p.id),[11,20,12])
@@ -50,7 +56,8 @@ async function verifyMatches(page,ids){
  assert.deepEqual(await page.locator('article a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),items.map(p=>p.url))
  assert.deepEqual(await page.locator('article strong').allTextContents(),items.map(p=>p.price))
  assert.deepEqual(await page.locator('article a').evaluateAll(links=>links.map(a=>a.firstChild.textContent)),items.map(p=>'View at '+p.seller))
- assert.deepEqual(await page.locator('.art img').evaluateAll(images=>images.map(img=>img.alt)),items.map(p=>p.imageAlt))
+ assert.deepEqual(await page.locator('.art img').evaluateAll(images=>images.map(img=>img.alt)),items.filter(p=>p.image).map(p=>p.imageAlt))
+ assert.equal(await page.locator('.products .art',{hasText:'Product image unavailable'}).count(),items.filter(p=>!p.image).length)
  await page.locator('.art img').evaluateAll(images=>Promise.all(images.map(img=>{img.loading='eager';return img.decode()})))
  assert.doesNotMatch(await page.innerText('#finder'),removed)
  await checkWidth(page)
@@ -313,12 +320,16 @@ async function checkFinderFlow(browser){
  await choose('Upper back')
  assert.equal(await page.getAttribute('[data-pick="Upper back discomfort"]','aria-pressed'),'true')
  await page.tap('#find')
- await verifyMatches(page,[19])
- assert.match(await page.innerText('#missing'),/Upper back discomfort/)
+ await verifyMatches(page,[29,19])
+ assert(await page.isHidden('.unmet'))
  await page.tap('#edit')
  await choose('Neck')
- assert.match(await page.innerText('.gap'),/No neck products/)
- await page.tap('[data-goal="Posture feedback"]')
+ await tap('Neck discomfort')
+ await tap('Posture feedback')
+ await page.tap('#find')
+ await verifyMatches(page,[22,23])
+ await shot('neck')
+ await page.tap('#missing button')
  await verifyMatches(page,[19])
  await page.tap('#edit')
  await choose('')
@@ -404,7 +415,8 @@ async function checkListings(browser){
    assert.equal(await modal.locator('strong').innerText(),p.price)
    assert.equal(await modal.locator('a').getAttribute('href'),p.url)
    assert.equal(await modal.locator('a').getAttribute('target'),'_blank')
-   await modal.locator('img').evaluate(img=>img.decode())
+   if(p.image)await modal.locator('img').evaluate(img=>img.decode())
+   else assert.equal(await modal.locator('.art').innerText(),'Product image unavailable')
    assert(await modal.locator('.listing-body').evaluate(el=>el.scrollWidth<=el.clientWidth),p.name)
    assert(await modal.locator('a').evaluate(a=>a.getBoundingClientRect().bottom<=innerHeight),p.name)
    if([0,5,11,16,21].includes(p.id))await page.screenshot({path:'.cache/listing'+p.id+'.png'})
@@ -498,8 +510,8 @@ async function checkMatching(browser){
  await open(page)
  await click('[data-pick="Hearing accessibility"]')
  await click('#find')
- await verifyMatches(page,[20])
- await page.screenshot({path:'.cache/single.png',fullPage:true,animations:'disabled'})
+ await verifyMatches(page,[20,37])
+ await page.screenshot({path:'.cache/hearing.png',fullPage:true,animations:'disabled'})
  const requests=[]
  await page.route('**/api/match',async route=>{
   const request=route.request().postDataJSON()

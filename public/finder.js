@@ -9,11 +9,8 @@ const groups=[
  ['Health and wellness',[7,8,9,11]]
 ]
 const joints=['Shoulders','Elbows','Wrists','Knees','Ankles']
-const gaps={
- Neck:'No neck products are listed yet. You can explore posture trackers for the upper back.',
- Hips:'No hip products are listed yet. You can explore walking aids and activity trackers.',
- Feet:'No foot products are listed yet. You can explore walking aids and activity trackers.'
-}
+// Concerns worth searching for on their own when the chosen area has no match.
+const separable=[...common.filter(goal=>goal!=='Joint discomfort'),'Posture feedback','Walking difficulty']
 let region='',working=false,model
 const savedRegions=new Map()
 let selected=new Set()
@@ -45,7 +42,8 @@ document.addEventListener('keydown',e=>{
  }
 })
 const options=()=>({
- Head:['Hearing accessibility','Sleep tracking'],Hands:['Limited grip','Holding objects','Writing','Eating'],Neck:['Posture feedback'],'Upper back':['Posture feedback','Upper back discomfort'],'Lower back':['Back discomfort','Sitting for long periods','Stability concerns'],Feet:['Walking difficulty','Activity tracking'],Hips:['Walking difficulty','Activity tracking']
+ Head:['Hearing accessibility','Sleep tracking'],Hands:['Limited grip','Holding objects','Writing','Eating','Joint discomfort'],Neck:['Neck discomfort','Posture feedback'],'Upper back':['Posture feedback','Upper back discomfort','Sitting for long periods'],'Lower back':['Back discomfort','Sitting for long periods','Stability concerns'],Feet:['Foot discomfort','Walking difficulty','Activity tracking'],Hips:['Hip discomfort','Stability concerns','Walking difficulty','Activity tracking'],
+ Arms:['Muscle fatigue','Joint discomfort','Joint stiffness','General physical support']
 }[region]||['Joint discomfort','Joint stiffness','Limited mobility','Stability concerns','General physical support'])
 function chips(list,label='choiceTitle'){
  return `<div class="options" role="group" aria-labelledby="${label}">
@@ -57,7 +55,6 @@ function chips(list,label='choiceTitle'){
 function updateActions(){
  $('count').textContent=!region&&selected.size?selected.size+' selected':''
  if(!region)$('jointField').hidden=!selected.has('Joint discomfort')
- $('find').textContent=gaps[region]?'Browse all goals':'Show matches'
 }
 function clearResults(){
  results.hidden=true
@@ -74,9 +71,7 @@ function render(){
    </div>
    ${region?'<button id="clear">Clear</button>':''}
   </div>
-  ${gaps[region]?`<p class="gap">${gaps[region]}</p>
-   ${options().map(goal=>`<button class="separate" data-goal="${goal}">Search for ${goal.toLowerCase()}</button>`).join('')}`:
-   region?`<h3 id="choiceTitle">Concerns (optional)</h3>${chips(options())}`:
+  ${region?`<h3 id="choiceTitle">Concerns (optional)</h3>${chips(options())}`:
    groups.map(([title,indices],i)=>`<h3 id="group${i}">${title}</h3>${chips(indices.map(index=>common[index]),'group'+i)}`).join('')}`
  $('area').onchange=e=>choose(e.target.value)
  if(region)$('clear').onclick=()=>choose('')
@@ -106,8 +101,6 @@ function choose(value,fromMap){
 const still=matchMedia('(prefers-reduced-motion: reduce)')
 for(const type of ['pointerdown','wheel','keydown'])addEventListener(type,()=>clearTimeout(reveal),{passive:true,capture:true})
 $('choices').onclick=e=>{
- const separate=e.target.closest('[data-goal]')
- if(separate)return submit({region:'',concerns:[separate.dataset.goal]},separate)
  const b=e.target.closest('[data-pick]')
  if(!b)return
  clearResults()
@@ -119,7 +112,7 @@ $('choices').onclick=e=>{
  clearQuestion()
 }
 document.querySelector('.skip').onclick=()=>$('area').focus()
-$('find').onclick=()=>gaps[region]?choose(''):submit()
+$('find').onclick=()=>submit()
 function showResults(data,query){
  results.hidden=false
  const n=data.items.length
@@ -163,7 +156,7 @@ function showResults(data,query){
  })
  for(const goal of unmet){
   if(!query.concerns.includes(goal))continue
-  if(common.includes(goal)&&goal!=='Joint discomfort'&&(multiple||query.region)){
+  if(separable.includes(goal)&&(multiple||query.region)){
    const button=document.createElement('button')
    button.className='separate'
    button.textContent='Search '+goal.toLowerCase()+' separately'
