@@ -82,6 +82,10 @@ async function checkKeyboard(page){
  await page.emulateMedia({reducedMotion:'reduce'})
  await freshFinder(page)
  await page.locator('#finder').focus()
+ for(const stop of ['#say','#mic','#understand']){
+  await key('Tab')
+  await focus(stop)
+ }
  await key('Tab')
  await focus('.skip')
  await key('Tab')

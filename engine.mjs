@@ -1,7 +1,7 @@
 import catalog from './catalog.json' with {type:'json'}
+import {emergency,isUrgent} from './safety.mjs'
 import {regions} from './public/shared.mjs'
 const products=catalog.filter(p=>p.verified)
-const emergency={alert:'This could be urgent. Call 911 in the US or your local emergency number now. In a suicidal crisis in the US, call or text 988. Do not wait for a product recommendation.'}
 const clarify={question:'Try another body region or concern.'}
 const rules={
  'lower back':/lumbar|low(er)? back|(?<!upper )back (pain|discomfort|hurts)/,
@@ -13,7 +13,7 @@ const rules={
  grip:/grip|grasp|holding|hold /,hand:/\bhand|finger/,eating:/eating|utensil/,writing:/writ/,
  'upper back':/upper back/,neck:/\bneck\b/,hip:/\bhips?\b|sacroiliac/,foot:/\b(feet|foot|heels?)\b/,posture:/posture/,hearing:/\bhear(ing)?\b|deaf/,rehabilitation:/rehab/
 }
-const goals={
+export const goals={
  'Back discomfort':['back discomfort'],'Joint discomfort':['joint'],'Mobility limitations':['mobility'],
  'Muscle fatigue':['muscle fatigue'],'Balance and stability':['balance','stability'],
  'Limited hand mobility':['hand'],'Physical rehabilitation':['rehabilitation'],
@@ -59,7 +59,7 @@ function localPicks(candidates,concerns){
 export async function match(input,selection){
  if(typeof input!=='string'||!input.trim()||input.length>1400)return {question:'Select a body region or a common concern.'}
  const s=input.toLowerCase().replace(/[-\s]+/g,' ')
- if(/\bchest\b(?! of drawers)|\bbreath(e|ing)?\b|short of breath|can.?t breathe|faint|passed out|unconscious|\bstroke\b(?! recovery| rehab)|heart attack|sudden|slurr|face droop|severe pain|bleeding|suicid|kill myself|overdose|seizure|can.t move|cannot move|emergency|one.sided weakness|end my life|choking|can.?t feel|anaphyla|loss of vision/.test(s))return emergency
+ if(isUrgent(input))return emergency
  // Support earlier clients that sent comma-separated finder labels.
  const labels=input.split(',').map(x=>x.trim())
  const region=selection?.region??(regions.includes(labels[0])?labels.shift():'')
@@ -82,19 +82,4 @@ export async function match(input,selection){
   return {...p,score,reason:'For your '+hits.join(' and ')+' needs, consider '+p.features.join(' and ').toLowerCase()+'.'}
  }).filter(p=>focus.length?p.score>=6:p.score>0).sort((a,b)=>b.score-a.score).slice(0,3)
  return items.length?{items}:clarify
-}
-export async function handle(req){
- const headers={'Cache-Control':'no-store'}
- try{
- if(req.method!=='POST'||!req.headers.get('content-type')?.startsWith('application/json'))throw Error()
- const body=await req.text()
- if(body.length>12000)throw Error()
- const {input,region='',concerns}=JSON.parse(body)
- if(concerns!==undefined){
-  if(typeof region!=='string'||!Array.isArray(concerns)||concerns.some(x=>typeof x!=='string'))throw Error()
-  const text=[region,...concerns].filter(Boolean).join(', ')
-  return Response.json(await match(text,{region,concerns}),{headers})
- }
- return Response.json(await match(input),{headers})
- }catch{return Response.json({question:'Please check your input.'},{status:400,headers})}
 }

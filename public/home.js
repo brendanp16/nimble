@@ -1,5 +1,5 @@
 import {openListing} from './listing.js'
-import './finder.js'
+import './voice.js'
 import './site-nav.js'
 
 function setupShowcase(home){
