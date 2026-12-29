@@ -117,13 +117,14 @@ async function checkSpeaking(){
  assert.equal(await page.evaluate(()=>window.speech.processLocally),true)
  await page.evaluate(()=>window.speech.say('I keep dropping my fork'))
  assert.equal(await page.inputValue('#say'),'I keep dropping my fork')
- // A pause ends the turn without another click.
+ // A pause ends the turn and opens the matches without another click.
  await status(page,'Filled in Hands: limited grip, eating')
  assert.equal(await page.getAttribute('#mic','aria-pressed'),'false')
  assert.equal(await page.inputValue('#area'),'Hands')
  assert.deepEqual(await picked(page),['Limited grip','Eating'])
  assert.equal(await page.locator('.tag[aria-pressed=true]').innerText(),'Hands')
- assert(await page.isHidden('.results'))
+ await page.locator('#heading:focus').waitFor()
+ assert.match(await page.innerText('.result-head'),/for hands\s+Limited grip, Eating\s+Edit/)
  await page.waitForTimeout(1200)
  await page.screenshot({path:'.cache/voice1280.png'})
  await page.locator('[data-pick="Eating"]').click()
@@ -136,6 +137,7 @@ async function checkSpeaking(){
  await page.evaluate(()=>window.speech.say('my knee hurts','and my neck is stiff'))
  await page.click('#mic')
  await status(page,'Filled in Knees')
+ await page.locator('#heading:focus',{hasText:'for knees'}).waitFor()
  await page.getByRole('button',{name:'Switch to neck'}).click()
  assert.equal(await page.inputValue('#area'),'Neck')
  assert.deepEqual(await picked(page),['Neck discomfort'])
@@ -155,6 +157,15 @@ async function checkSpeaking(){
   await status(page,message)
   assert.equal(await page.getAttribute('#mic','aria-pressed'),'false')
  }
+ // Without a joint, or in a possible emergency, there are no matches to open.
+ await listen(page)
+ await page.evaluate(()=>window.speech.say('my joints ache'))
+ await page.locator('#joint:focus').waitFor()
+ assert(await page.isHidden('.results'))
+ await listen(page)
+ await page.evaluate(()=>window.speech.say('my chest hurts'))
+ await page.locator('#voiceStatus.urgent:focus').waitFor()
+ assert(await page.isHidden('.results'))
  await page.close()
 }
 async function checkTyping(){
@@ -170,6 +181,7 @@ async function checkTyping(){
  await type("my knee pain is so bad I can't sleep")
  await status(page,'Filled in Knees')
  assert.deepEqual(await picked(page),['Joint discomfort','Sleep tracking'])
+ assert(await page.isHidden('.results'))
  await fits(page)
  await page.locator('#finder').scrollIntoViewIfNeeded()
  await page.screenshot({path:'.cache/voice320.png'})
@@ -198,7 +210,7 @@ async function checkTyping(){
 }
 async function checkUnsupported(){
  const page=await open({viewport:{width:390,height:800}},()=>{delete window.SpeechRecognition;delete window.webkitSpeechRecognition})
- assert(await page.isHidden('#mic')&&await page.isHidden('#micNote'))
+ assert(await page.isHidden('#mic'))
  assert.match(await page.innerText('#voice label'),/^Type it/)
  await page.click('#understand')
  await status(page,'Type what you need')

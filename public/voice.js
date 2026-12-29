@@ -34,7 +34,8 @@ function fill(selections,question){
  return matches
 }
 
-async function interpret(){
+// Speaking is hands-free, so it goes on to the matches. Typing leaves the choices open to changes.
+async function interpret(spoken){
  const text=say.value.trim()
  const turn=++latest
  if(!text){
@@ -48,7 +49,10 @@ async function interpret(){
   if(!response.ok)throw Error()
   const data=await response.json()
   if(turn!==latest)return
-  if(data.selections)fill(data.selections,data.question)
+  if(data.selections){
+   fill(data.selections,data.question)
+   if(spoken)finder.showMatches()
+  }
   else{
    report(data.alert||data.question,data.alert?'urgent':'problem')
    if(data.alert)status.focus()
@@ -72,7 +76,7 @@ const listener=!speechSupported?undefined:createListener({
  onEnd(text){
   listening(false)
   say.value=text.slice(0,say.maxLength)
-  interpret()
+  interpret(true)
  },
  onProblem(message){
   listening(false)
@@ -80,7 +84,7 @@ const listener=!speechSupported?undefined:createListener({
  }
 })
 if(listener){
- mic.hidden=$('micNote').hidden=false
+ mic.hidden=false
  const active=()=>mic.getAttribute('aria-pressed')==='true'
  const cancel=()=>{
   if(!active())return

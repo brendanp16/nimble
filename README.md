@@ -31,7 +31,7 @@ The browser tests use Microsoft Edge if it is installed, otherwise Playwright's 
 
 ## Voice and typed requests
 
-Visitors can say or type what they need, and nimble fills in the finder for them to check before matching.
+Visitors can say or type what they need, and nimble fills in the finder. Speaking goes straight to the matches, while typing lets visitors check the choices first. Either way, the choices can still be changed.
 
 | Step | File |
 | --- | --- |
