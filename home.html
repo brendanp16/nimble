@@ -23,7 +23,21 @@
  </div>
  <section id="finder" aria-labelledby="finder-title" tabindex="-1">
   <div id="panel">
-   <h2 id="finder-title">Choose a body area or a goal</h2>
+   <div class="intro">
+    <h2 id="finder-title">What do you need help with?</h2>
+    <form id="voice">
+     <label for="say">Say it or type it, or choose a body area or goal.</label>
+     <div class="say-row">
+      <div class="say-field">
+       <input id="say" type="text" maxlength="600" autocomplete="off" enterkeyhint="go" placeholder="My knees ache on the stairs">
+       <button type="button" id="mic" aria-label="Speak" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="/icons.svg#Mic"/></svg></button>
+      </div>
+      <button id="understand">Continue</button>
+     </div>
+     <p id="voiceStatus" role="status" tabindex="-1"></p>
+     <div id="voiceNext"></div>
+    </form>
+   </div>
    <div id="diagram">
     <button class="skip" type="button">Skip to body area list</button>
     <div class="map">

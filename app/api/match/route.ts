@@ -1,2 +1,2 @@
-import {handle} from '../../../engine.mjs'
-export const POST = handle
+import {handleMatch} from '../../../api.mjs'
+export const POST = handleMatch

@@ -29,6 +29,22 @@ npm test
 
 The browser tests use Microsoft Edge if it is installed, otherwise Playwright's Chromium. They save screenshots in `.cache/`.
 
+## Voice and typed requests
+
+Visitors can say or type what they need, and nimble fills in the finder. Speaking goes straight to the matches, while typing lets visitors check the choices first. Either way, the choices can still be changed.
+
+| Step | File |
+| --- | --- |
+| Turn speech into text in the browser | [`public/speech.js`](public/speech.js) |
+| Show the request and fill in the finder | [`public/voice.js`](public/voice.js) |
+| Check for emergencies first | [`safety.mjs`](safety.mjs) |
+| Turn the text into body areas and concerns | [`interpret.mjs`](interpret.mjs) |
+| Pick products for those choices | [`engine.mjs`](engine.mjs) |
+
+The microphone button appears only in browsers with speech recognition, and needs HTTPS or localhost. The rules understand English.
+
+`interpret()` also accepts an optional `translate` function for sentences the rules miss, such as a call to a language model. None is connected. Its reply is limited to the finder's own areas and concerns, and it never receives a request that raised the emergency alert. Before connecting one, add rate limiting and update the privacy page.
+
 ## Catalog and assets
 
 Product details and dated price snapshots are stored in [`catalog.json`](catalog.json). When updating a price, update its date and seller link together. See the [product notes](PRODUCT.md) and [image sources](PRODUCT-IMAGES.md).

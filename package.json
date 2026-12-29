@@ -16,7 +16,7 @@
     "build": "next build",
     "start": "next start",
     "demo": "node server.mjs",
-    "test": "node test.mjs"
+    "test": "node test-voice.mjs && node test.mjs"
   },
   "dependencies": {
     "next": "^16",

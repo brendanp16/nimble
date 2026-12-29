@@ -26,7 +26,7 @@ export function renderHeader(path){
 }
 
 const steps=[
- ['Start with a need','Pick a body area or a goal. This example uses knees and stability.'],
+ ['Start with a need','Say or type what you need, or pick a body area or a goal. This example uses knees and stability.'],
  ['Compare the matches','See up to three products with their features and listed prices.'],
  ['Check the details','Confirm current sizing, availability and price with the seller.'],
 ]
@@ -95,6 +95,7 @@ function article(path){
   ['Using your results','Use the comparisons to research products. The finder doesn’t diagnose conditions or replace professional advice.'],
  ] : [
   ['Matching on this site','The finder sends your selections to this site’s server to compare them with the catalog. Reloading the page clears your choices. The site’s host may keep standard request logs.'],
+  ['Speaking or typing','If you use the microphone, your browser turns your speech into text. Some browsers send the audio to an online speech service to do this, under their own privacy policy. nimble receives only the text. It uses the text to fill in the finder and doesn’t save it.'],
   ['Seller websites','Seller links open in a new tab. Each seller has its own privacy policy.'],
  ]
  return `<main class="info-content info-article">

@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg"><symbol viewBox="0 0 24 24" id="Check"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol viewBox="0 0 24 24" id="ArrowUpRight"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="Mic"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
 <symbol id="Nimble" viewBox="0 0 36 36">
  <path fill="#428cff" d="M0 31 8 10q1-3 5-3h5L9 31zm13 0 8-21q1-3 5-3h5l-9 24Z"/>
  <path fill="#87caff" d="m25 31 5-14 6 14z"/>

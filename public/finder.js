@@ -1,8 +1,8 @@
 import {openListing,showProductImage,sellerLink} from './listing.js'
-import {regions,escape,icon} from './shared.mjs'
-;(()=>{
+import {common,regions,escape,icon} from './shared.mjs'
+// The voice box fills in the finder through this object.
+export const finder=(()=>{
 const $=id=>document.getElementById(id)
-const common=['Back discomfort','Joint discomfort','Mobility limitations','Muscle fatigue','Balance and stability','Limited hand mobility','Physical rehabilitation','Sleep tracking','Health monitoring','Activity tracking','Hearing accessibility','General wellness']
 const groups=[
  ['Comfort and movement',[0,3,2,1]],
  ['Daily activities',[4,5,6,10]],
@@ -24,7 +24,7 @@ document.querySelector('.form').innerHTML=`
   <span id="count" role="status"></span>
   <div class="privacy">
    <button id="privacyToggle" aria-expanded="false" aria-controls="privacyInfo">How your choices are used</button>
-   <p id="privacyInfo" hidden>Matched on this site’s server. Reloading clears your choices.</p>
+   <p id="privacyInfo" hidden>Matched on this site’s server. Anything you say or type is used only to fill in these choices. Reloading clears them.</p>
   </div>
  </div>`
 const panel=$('panel'),results=document.querySelector('.results')
@@ -72,7 +72,7 @@ function render(){
    </div>
    ${region?'<button id="clear">Clear</button>':''}
   </div>
-  ${region?`<h3 id="choiceTitle">Concerns (optional)</h3>${chips(options())}`:
+  ${region?`<h3 id="choiceTitle">Concerns (optional)</h3>${chips([...new Set([...options(),...selected])])}`:
    groups.map(([title,indices],i)=>`<h3 id="group${i}">${title}</h3>${chips(indices.map(index=>common[index]),'group'+i)}`).join('')}`
  $('area').onchange=e=>choose(e.target.value)
  if(region)$('clear').onclick=()=>choose('')
@@ -86,13 +86,16 @@ function clearQuestion(){
  if(!$('notice').classList.contains('urgent'))$('notice').textContent=''
 }
 let reveal
-function choose(value,fromMap){
+function setChoices(value,concerns){
  savedRegions.set(region,selected)
  region=value
- selected=savedRegions.get(region)??new Set()
+ selected=concerns??savedRegions.get(region)??new Set()
  model?.preview(-1)
  model?.select(regions.indexOf(region))
  render()
+}
+function choose(value,fromMap){
+ setChoices(value)
  // Labels on the map stay focused so that keyboard users can compare areas.
  if(!fromMap||!document.activeElement?.closest('.map'))$('area').focus({preventScroll:true})
  clearTimeout(reveal)
@@ -232,4 +235,14 @@ import('/body.js').then(({createMap})=>{
  model=createMap($('diagram'),regions,value=>choose(value,true),i=>model?.preview(i))
  model?.select(regions.indexOf(region))
 }).catch(()=>$('diagram').hidden=true)
+return {
+ // Replaces the current choices, leaving them open to changes before matching.
+ fill(selection){
+  clearTimeout(reveal)
+  joint=''
+  $('notice').textContent=''
+  setChoices(selection.region,new Set(selection.concerns))
+ },
+ showMatches:()=>submit()
+}
 })()

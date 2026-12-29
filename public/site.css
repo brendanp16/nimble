@@ -52,7 +52,24 @@ a{text-underline-offset:4px}
  display:grid;grid-template:"map intro" auto "map form" 1fr/minmax(0,1.12fr) minmax(420px,1fr);
  column-gap:clamp(24px,5vw,84px);padding:0 0 56px
 }
-#finder-title{grid-area:intro;margin:0;padding:clamp(16px,5svh,56px) 0 clamp(20px,3.4svh,36px);font-size:var(--text-xl);line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+.intro{grid-area:intro;min-width:0;padding:clamp(16px,5svh,56px) 0 clamp(20px,3.4svh,36px)}
+#finder-title{margin:0;font-size:var(--text-xl);line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+#voice{margin-top:12px}
+#voice label{display:block;margin-bottom:12px;color:var(--muted)}
+.say-row{display:flex;flex-wrap:wrap;gap:8px}
+.say-field{position:relative;flex:1 1 13rem;min-width:0}
+#say{width:100%;height:auto;min-height:52px;padding:8px 16px;background:var(--button);border:1px solid var(--line);font-size:var(--text-md);cursor:text}
+#say::placeholder{color:var(--muted);opacity:1}
+.say-field:has(#mic:not([hidden])) #say{padding-right:56px}
+#mic{position:absolute;right:4px;top:50%;translate:0 -50%;width:44px;color:var(--blue)}
+#mic[aria-pressed=true]{color:white;background:var(--action);animation:listening 1.6s ease-in-out infinite}
+@keyframes listening{50%{box-shadow:0 0 0 6px #195edb66}}
+#understand{min-height:52px;padding:0 20px;background:var(--button)}
+#voiceStatus:not(:empty){margin-top:12px;outline-offset:4px}
+#voiceStatus.problem{color:#ffcea4}
+#voiceStatus.urgent{color:#ffb9b9}
+#voiceNext{display:flex;flex-wrap:wrap;gap:4px 20px}
+#voiceNext button{color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-align:left}
 #diagram{
  grid-area:map;position:sticky;top:0;height:clamp(580px,calc(100svh - 48px),860px);padding-bottom:20px;
  display:flex;flex-direction:column;align-items:center;gap:12px;user-select:none;-webkit-user-select:none
@@ -175,7 +192,8 @@ html:has(.listing[open]){overflow:hidden}
  .options button:hover,.toggle button:hover,#clear:hover,#privacyToggle:hover,article a:hover{color:white}
  .options button:hover{background:#171717}
  .options button:hover .tick{border-color:#c4c4c4}
- .select-wrap:hover{border-color:#606060}
+ #understand:hover{background:#343434}
+ .select-wrap:hover,#say:hover{border-color:#606060}
  .primary:hover,.listing a:hover{background:#2f6ff0}
  .details:hover,article:has(.details:hover) .details,.listing-header button:hover{background:#343434}
 }
@@ -191,7 +209,7 @@ html:has(.listing[open]){overflow:hidden}
 @media(max-width:760px){
  #finder{width:min(calc(100% - 40px),560px)}
  #panel{grid-template:"intro" auto "map" auto "form" auto/minmax(0,1fr);padding-bottom:28px}
- #finder-title{padding:16px 0 12px}
+ .intro{padding:16px 0 12px}
  #diagram{position:relative;height:clamp(496px,66svh,600px);padding-bottom:8px}
  .form{padding-top:20px;scroll-margin-top:0}
  .options button{font-size:var(--text-md);min-height:48px;gap:12px}
